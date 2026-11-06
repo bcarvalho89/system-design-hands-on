@@ -1,0 +1,56 @@
+# Status
+
+Last updated: 2026-11-06
+
+## Done
+
+- Repo created with layout, README, working method (`CLAUDE.md`) and templates. First commit on 2026-11-06.
+- Plan set: phase 1 (Nov 9 – Dec 11) follows the course lesson order in weeks 1–4, then week 5 for mock interviews and catch-up; phase 2 (from mid-December) covers the remaining lessons, one per week. See the README.
+- Lesson 3 prepared: [notes/03-cap-acid-base-pacelc.md](../notes/03-cap-acid-base-pacelc.md) has the reading list and self-check questions. The "In my words" sections are empty.
+- Case 1 prepared: [cases/01-link-shortener/design.md](../cases/01-link-shortener/design.md) has the statement summary and link. Design sections are empty.
+
+## Next step
+
+1. Mon Nov 9, lessons 1 and 2. Lesson 1 (network protocols): Claude explains with an analogy and a step-by-step example (what happens between typing a URL and getting a response), then slides and article, check questions one at a time, and the note from memory (`notes/01-network-protocols.md`, from the template). Lesson 2 (storage and I/O) is a quick read with a short note.
+2. Afternoon: Docker Compose with Postgres and Redis, and a Fastify "hello" route.
+
+## Rhythm
+
+Weekdays, about 4h45 of system design a day: theory in the morning, lab or case in the afternoon. Weekends are optional catch-up. Fridays close the week with the 45-minute case and a review.
+
+## Week 1 plan (Nov 9–13)
+
+| Day | Lesson | Case | Lab 01 (Fastify, `pg`, `ioredis`) |
+| --- | --- | --- | --- |
+| Mon 9 | 1. Network protocols; 2. Storage and I/O (quick read) | | Docker Compose with Postgres and Redis; Fastify "hello" |
+| Tue 10 | 3. CAP, ACID, BASE, PACELC | Link shortener, 20-min guided version | Fastify routes, schema validation, pino logs |
+| Wed 11 | 4. Databases and indexing | | Break: slow query with no index. Fix: add it, compare with `EXPLAIN ANALYZE` |
+| Thu 12 | 5. Caching | | Cache-aside with `ioredis`. Break: stale data, stampede. Fix: TTL, invalidation |
+| Fri 13 | Weekly review | Link shortener, 45-min version, then "What I got wrong" | Tests and lab 01 README with measured results |
+
+No mock interview in week 1. Adjust as needed, and write the real dates here as things get done.
+
+## Later weeks (summary)
+
+- Week 2 (Nov 16–20), lessons 11, 12, 13, 21: lab 02 (Node internals with `autocannon`), lab 03 (idempotent consumer with BullMQ), lab 04 (event ingestion pipeline in Fastify; may spill into the weekend). Cases: bookstore checkout; item view tracking at 1M events/month (under 1/s, start simple), then 1B.
+- Week 3 (Nov 23–27), lessons 6, 18, 19, 20: lab 05 (saga orchestration in NestJS vs choreography with Fastify; NestJS can fall back to Fastify), lab 06 (courier assignment, optimistic vs pessimistic locking). Cases: distributed checkout with saga; food delivery flash promo, choreography vs orchestration; distributed inventory.
+- Week 4 (Nov 30 – Dec 4), lessons in blocks:
+  - Day 1: lessons 7, 8, 9 (load balancers, API gateway, BFF).
+  - Day 2: lessons 16, 17 (sharding, replication).
+  - Day 3: lessons 14, 23 (performance, capacity planning), and the voting system case in its 20-minute guided version.
+  - Days 4–5: lab 08 (live tracking over WebSocket) first and kept short, then lab 07 (NestJS BFF with timeouts, retry, circuit breaker), and the notification system case. If lab 07 runs late, it moves to week 5.
+- Week 5 (Dec 7–11): three mock interviews, one per format in the README; the voting system in its 45-minute version if time allows; catch-up on anything left; a summary of what phase 1 taught me, added to the README.
+
+## Going public (end of week 1, Nov 13–15)
+
+The repo stays unpublished until all of these are done. Then remind Bruno; he decides when to make it public and pin it.
+
+- [ ] Notes for lessons 1–5, in his own words.
+- [ ] Lab 01 (index and cache) runs with `docker compose up`, has tests, and its README has measured numbers with how they were measured.
+- [ ] Link shortener case: design, diagram and "What I got wrong".
+- [ ] Nothing private: no company names, no comparisons with past employers' code.
+- [ ] Bruno reviewed every commit.
+
+## Decisions
+
+- Diagram tool: draw.io. Keep the source (`diagram.drawio`) next to its PNG export (`diagram.png`) in the case folder.

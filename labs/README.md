@@ -1,0 +1,40 @@
+# Labs
+
+Small runnable projects, each testing one idea.
+
+## Conventions
+
+- Node.js + TypeScript, one folder per lab: `labs/NN-name/`.
+- `docker compose up` starts everything the lab needs (database, broker).
+- Tests show the behavior (for example, a duplicate message is processed once).
+- Each lab's README has: the question it answers, how to run it, and results.
+
+## Results
+
+Only numbers that came out of an actual run. Next to each number, write:
+
+- the command or script used,
+- the machine (CPU, RAM, OS) and whether it ran on Docker Desktop or a VPS,
+- how many runs, and whether the number is a median, p95, etc.
+
+## Planned
+
+| Lab | Question | Stack I learn here | Week |
+| --- | --- | --- | --- |
+| 01-index-and-cache | Why is this query slow, what does an index change, and when does cache-aside help or hurt (stale data, stampede)? | Fastify from scratch (routes, schema validation, plugins, hooks, pino), `pg`, `ioredis` | 1 |
+| 02-node-internals | What blocks the event loop, and what do `worker_threads` and `cluster` actually buy me? | Event loop, `worker_threads`, `cluster`, `autocannon` | 2 |
+| 03-idempotent-consumer | How do I process each message once when the broker delivers it more than once? Retry with backoff, then a dead letter queue. | BullMQ | 2 |
+| 04-event-ingestion | How do I take in a stream of events without the write path slowing down reads? HTTP endpoint → queue → batched writes to a raw table, and a separate pre-aggregated table for queries. | Fastify, BullMQ, `pg` | 2 |
+| 05-saga | Orchestration vs choreography for the same checkout flow: what happens when a step fails halfway? | NestJS (modules, DI, providers, controllers, pipes, guards) for the orchestrator; Fastify consumers for choreography | 3 |
+| 06-courier-assignment | Many couriers try to accept the same order at once. How do optimistic and pessimistic locking compare on correctness and throughput? | `pg` transactions, `SELECT ... FOR UPDATE`, version columns | 3 |
+| 07-bff-resilience | How does a BFF keep responding when one downstream service is slow or down? | NestJS, timeouts, retry, circuit breaker | 4 (or 5) |
+| 08-live-tracking-ui | How should a live tracking screen handle a dropped WebSocket: reconnect with backoff, show stale data honestly, and apply optimistic updates? | WebSocket server and React client | 4 |
+
+If a week runs tight, theory comes first, and a NestJS lab can be done in plain Fastify instead.
+
+## NestJS goal
+
+By the end of phase 1, explain without help:
+
+- the request lifecycle: middleware → guard → interceptor (before) → pipe → controller → interceptor (after) → exception filter;
+- dependency injection: providers, modules, and the three scopes (default/singleton, request, transient), with when each one makes sense.
