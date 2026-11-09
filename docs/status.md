@@ -7,14 +7,14 @@ Last updated: 2026-11-09
 - Repo created with layout, README, working method (`CLAUDE.md`) and templates. First commit on 2026-11-06.
 - Plan set: phase 1 (Nov 9 – Dec 11) follows the course lesson order in weeks 1–4, then week 5 for mock interviews and catch-up; phase 2 (from mid-December) covers the remaining lessons, one per week. See the README.
 - Lessons 1 and 2 done on Nov 9: [network protocols](../notes/01-network-protocols.md) and [storage and I/O](../notes/02-storage-and-io.md).
-- Lab 01 started: [Docker Compose](../labs/01-index-and-cache/docker-compose.yml) with Postgres and Redis, and a Fastify `GET /hello` route.
+- Lab 01 started: [Docker Compose](../labs/01-index-and-cache/docker-compose.yml) with Postgres and Redis, a Fastify `GET /hello` route, the API in a container, and `POST /links` with schema validation.
 - Lesson 3 prepared: [notes/03-cap-acid-base-pacelc.md](../notes/03-cap-acid-base-pacelc.md) has the reading list and self-check questions. The "In my words" sections are empty.
 - Case 1 prepared: [cases/01-link-shortener/design.md](../cases/01-link-shortener/design.md) has the statement summary and link. Design sections are empty.
 
 ## Next step
 
 1. Tue Nov 10, lesson 3 (CAP, ACID, BASE, PACELC) and the link shortener in its 20-minute guided version.
-2. Lab 01: Fastify routes, schema validation (a route that accepts anything, then the fix) and pino logs.
+2. Lab 01: more Fastify routes and pino logs. Schema validation was done early, on Nov 9.
 
 ## Rhythm
 
