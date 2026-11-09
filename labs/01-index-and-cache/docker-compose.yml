@@ -1,4 +1,16 @@
 services:
+  api:
+    build: .
+    ports:
+      # This 127.0.0.1 is the host's. Docker forwards to the container's eth0,
+      # so the app must listen on 0.0.0.0, not on the container's own 127.0.0.1.
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
   postgres:
     image: postgres:17-alpine
     environment:
