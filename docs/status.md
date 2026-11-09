@@ -1,18 +1,20 @@
 # Status
 
-Last updated: 2026-11-06
+Last updated: 2026-11-09
 
 ## Done
 
 - Repo created with layout, README, working method (`CLAUDE.md`) and templates. First commit on 2026-11-06.
 - Plan set: phase 1 (Nov 9 – Dec 11) follows the course lesson order in weeks 1–4, then week 5 for mock interviews and catch-up; phase 2 (from mid-December) covers the remaining lessons, one per week. See the README.
+- Lessons 1 and 2 done on Nov 9: [network protocols](../notes/01-network-protocols.md) and [storage and I/O](../notes/02-storage-and-io.md).
+- Lab 01 started: [Docker Compose](../labs/01-index-and-cache/docker-compose.yml) with Postgres and Redis, and a Fastify `GET /hello` route.
 - Lesson 3 prepared: [notes/03-cap-acid-base-pacelc.md](../notes/03-cap-acid-base-pacelc.md) has the reading list and self-check questions. The "In my words" sections are empty.
 - Case 1 prepared: [cases/01-link-shortener/design.md](../cases/01-link-shortener/design.md) has the statement summary and link. Design sections are empty.
 
 ## Next step
 
-1. Mon Nov 9, lessons 1 and 2. Lesson 1 (network protocols): Claude explains with an analogy and a step-by-step example (what happens between typing a URL and getting a response), then slides and article, check questions one at a time, and the note from memory (`notes/01-network-protocols.md`, from the template). Lesson 2 (storage and I/O) is a quick read with a short note.
-2. Afternoon: Docker Compose with Postgres and Redis, and a Fastify "hello" route.
+1. Tue Nov 10, lesson 3 (CAP, ACID, BASE, PACELC) and the link shortener in its 20-minute guided version.
+2. Lab 01: Fastify routes, schema validation (a route that accepts anything, then the fix) and pino logs.
 
 ## Rhythm
 
@@ -57,6 +59,7 @@ The repo stays unpublished until all of these are done. Then remind Bruno; he de
 - [ ] Lab 01 (index and cache) runs with `docker compose up`, has tests, and its README has measured numbers with how they were measured.
 - [ ] Link shortener case: design, diagram and "What I got wrong".
 - [ ] Nothing private: no company names, no comparisons with past employers' code.
+- [ ] Add CPU and RAM to the measured numbers in notes 01 and 02.
 - [ ] Bruno reviewed every commit.
 
 ## Decisions

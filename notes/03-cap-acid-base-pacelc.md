@@ -1,6 +1,6 @@
 # CAP, PACELC, ACID and BASE
 
-Status: todo (lesson 3, planned for 2026-11-11)
+Status: todo (lesson 3, planned for 2026-11-10)
 
 ## Sources
 
