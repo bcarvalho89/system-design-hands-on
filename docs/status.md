@@ -32,14 +32,22 @@ No mock interview in week 1. Adjust as needed, and write the real dates here as 
 
 ## Later weeks (summary)
 
-- Week 2 (Nov 16–20), lessons 11, 12, 13, 21: lab 02 (Node internals with `autocannon`), lab 03 (idempotent consumer with BullMQ), lab 04 (event ingestion pipeline in Fastify; may spill into the weekend). Cases: bookstore checkout; item view tracking at 1M events/month (under 1/s, start simple), then 1B.
-- Week 3 (Nov 23–27), lessons 6, 18, 19, 20: lab 05 (saga orchestration in NestJS vs choreography with Fastify; NestJS can fall back to Fastify), lab 06 (courier assignment, optimistic vs pessimistic locking). Cases: distributed checkout with saga; food delivery flash promo, choreography vs orchestration; distributed inventory.
+- Week 2 (Nov 16–20), lessons 11, 12, 13, 21: lab 02 (Node internals with `autocannon`), lab 03 (idempotent consumer with BullMQ, plus an `Idempotency-Key` header on the API and a client with retry, exponential backoff and jitter), lab 04 (event ingestion pipeline in Fastify; may spill into the weekend). Cases: email sending API in its 20-minute guided version (control plane and data plane, per-message status, signed webhooks with retries; it replaces the bookstore checkout); item view tracking at 1M events/month (under 1/s, start simple), then 1B.
+- Week 3 (Nov 23–27), lessons 6, 18, 19, 20, plus a dedicated block on distributed locks (Tue 24: `SET NX` with TTL, safe release, fencing tokens, Redlock, and when not to use one; lesson 18 moves to Fri 27): lab 05 (saga orchestration in NestJS vs choreography with Fastify; NestJS can fall back to Fastify), lab 06 (courier assignment: optimistic locking, pessimistic locking and a Redis lock compared, reproducing a lock that expires while its holder is paused and fixing it with a fencing token; Drizzle for schema and migrations, lock queries explicit; plain `pg` if the week runs tight). Weekend of Nov 28–29 is catch-up if the week runs late. Cases: distributed checkout with saga; food delivery flash promo, choreography vs orchestration; distributed inventory.
 - Week 4 (Nov 30 – Dec 4), lessons in blocks:
-  - Day 1: lessons 7, 8, 9 (load balancers, API gateway, BFF).
+  - Day 1: lessons 7, 8, 9 (load balancers, API gateway, BFF); in the afternoon, lab 09 (rate limiting per API key, token bucket vs sliding window, 429 with `Retry-After`), kept small.
   - Day 2: lessons 16, 17 (sharding, replication).
   - Day 3: lessons 14, 23 (performance, capacity planning), and the voting system case in its 20-minute guided version.
   - Days 4–5: lab 08 (live tracking over WebSocket) first and kept short, then lab 07 (NestJS BFF with timeouts, retry, circuit breaker), and the notification system case. If lab 07 runs late, it moves to week 5.
-- Week 5 (Dec 7–11): three mock interviews, one per format in the README; the voting system in its 45-minute version if time allows; catch-up on anything left; a summary of what phase 1 taught me, added to the README.
+- Week 5 (Dec 7–11): three mock interviews, one per format in the README; the voting system and the email sending API in their 45-minute versions if time allows; catch-up on anything left; a summary of what phase 1 taught me, added to the README.
+
+## Phase 2 (from mid-December)
+
+About one lesson per week (10, 15, 22, 24–28), applied to my own projects. See the README.
+
+Optional, one day, only if phase 1 is done:
+
+- [ ] Lab 10, credential vault: store secrets that must be read back (unlike login passwords, which are hashed). Envelope encryption with a key encryption key (KEK) and one data encryption key (DEK) per secret, AES-256-GCM, KEK rotation without re-encrypting every secret, and an append-only audit log of who revealed what. Fake data only.
 
 ## Going public (end of week 1, Nov 13–15)
 

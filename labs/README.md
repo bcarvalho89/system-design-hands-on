@@ -23,14 +23,15 @@ Only numbers that came out of an actual run. Next to each number, write:
 | --- | --- | --- | --- |
 | 01-index-and-cache | Why is this query slow, what does an index change, and when does cache-aside help or hurt (stale data, stampede)? | Fastify from scratch (routes, schema validation, plugins, hooks, pino), `pg`, `ioredis` | 1 |
 | 02-node-internals | What blocks the event loop, and what do `worker_threads` and `cluster` actually buy me? | Event loop, `worker_threads`, `cluster`, `autocannon` | 2 |
-| 03-idempotent-consumer | How do I process each message once when the broker delivers it more than once? Retry with backoff, then a dead letter queue. | BullMQ | 2 |
+| 03-idempotent-consumer | How do I process each message once when the broker delivers it more than once? Retry with backoff, then a dead letter queue. And on the API side: how does an `Idempotency-Key` header stop a client retry from creating a duplicate? | BullMQ; a client with retry, exponential backoff and jitter | 2 |
 | 04-event-ingestion | How do I take in a stream of events without the write path slowing down reads? HTTP endpoint → queue → batched writes to a raw table, and a separate pre-aggregated table for queries. | Fastify, BullMQ, `pg` | 2 |
 | 05-saga | Orchestration vs choreography for the same checkout flow: what happens when a step fails halfway? | NestJS (modules, DI, providers, controllers, pipes, guards) for the orchestrator; Fastify consumers for choreography | 3 |
-| 06-courier-assignment | Many couriers try to accept the same order at once. How do optimistic and pessimistic locking compare on correctness and throughput? | `pg` transactions, `SELECT ... FOR UPDATE`, version columns | 3 |
+| 06-courier-assignment | Many couriers try to accept the same order at once. How do optimistic locking, pessimistic locking and a Redis lock compare on correctness and throughput? What happens when a Redis lock expires while its holder is paused, and how does a fencing token fix it? | Drizzle for schema and migrations; lock queries written explicitly (`.for('update')`, `version` in the `WHERE`), with the generated SQL logged; `ioredis` for the lock | 3 |
 | 07-bff-resilience | How does a BFF keep responding when one downstream service is slow or down? | NestJS, timeouts, retry, circuit breaker | 4 (or 5) |
 | 08-live-tracking-ui | How should a live tracking screen handle a dropped WebSocket: reconnect with backoff, show stale data honestly, and apply optimistic updates? | WebSocket server and React client | 4 |
+| 09-rate-limiting | How do I limit requests per API key, and how do token bucket and sliding window behave under the same load? Return 429 with `Retry-After`. | Fastify, Redis | 4 |
 
-If a week runs tight, theory comes first, and a NestJS lab can be done in plain Fastify instead.
+If a week runs tight, theory comes first, and a NestJS lab can be done in plain Fastify instead. Lab 06 can use plain `pg` instead of Drizzle.
 
 ## NestJS goal
 

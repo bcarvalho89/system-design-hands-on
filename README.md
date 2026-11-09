@@ -30,9 +30,9 @@ Status: `todo`, `doing`, `done`. The number is the lesson number in the course o
 | # | Topic | Case | Lab | Status |
 | --- | --- | --- | --- | --- |
 | 11 | [Concurrency and parallelism](https://fidelissauro.dev/concorrencia-paralelismo/) | | 02: Node internals (event loop, blocking, `worker_threads`, `cluster`, measured with `autocannon`) | todo |
-| 12 | [Synchronous communication](https://fidelissauro.dev/padroes-de-comunicacao-sincronos/) | Bookstore checkout | | todo |
+| 12 | [Synchronous communication](https://fidelissauro.dev/padroes-de-comunicacao-sincronos/) | Email sending API, 20-min guided version: a control plane that accepts and enqueues, a data plane that sends, per-message status, signed webhooks (HMAC) with retries to a customer endpoint that is down | | todo |
 | 13 | [Asynchronous communication](https://fidelissauro.dev/mensageria-eventos-streaming/) | Item view tracking: 1M events/month, then 1B | 04: event ingestion pipeline in Fastify (HTTP → queue → batched writes → pre-aggregated read table, kept apart from ingestion) | todo |
-| 21 | [Resilience and idempotency](https://fidelissauro.dev/resiliencia/) | | 03: idempotent consumer with BullMQ (retry, backoff, DLQ) | todo |
+| 21 | [Resilience and idempotency](https://fidelissauro.dev/resiliencia/) | | 03: idempotent consumer with BullMQ (retry, backoff, DLQ), plus an `Idempotency-Key` header on the API and a client with retry, exponential backoff and jitter | todo |
 
 ### Week 3 (Nov 23–27): services and distributed transactions
 
@@ -42,16 +42,17 @@ Status: `todo`, `doing`, `done`. The number is the lesson number in the course o
 | 18 | [CQRS](https://fidelissauro.dev/cqrs/) | | | todo |
 | 19 | [Saga](https://fidelissauro.dev/saga-pattern/) | Distributed checkout with saga; flash promo for food delivery (choreography vs orchestration) | 05: saga orchestration in NestJS vs choreography with Fastify consumers | todo |
 | 20 | [Event sourcing](https://fidelissauro.dev/event-sourcing/) | | | todo |
-| – | Locking: optimistic vs pessimistic | Distributed inventory | 06: courier assignment, so two couriers never take the same order | todo |
+| – | Locking: optimistic vs pessimistic | Distributed inventory | 06: courier assignment, so two couriers never take the same order (Drizzle for schema and migrations, lock queries written explicitly) | todo |
+| – | Distributed locks: `SET NX` with TTL, safe release, fencing tokens, Redlock, and when not to use one | | 06: a Redis lock compared with both database strategies, reproducing a lock that expires while its holder is paused | todo |
 
 ### Week 4 (Nov 30 – Dec 4): scale and the edges
 
-Lessons are grouped in blocks: 7–9 on day 1, 16–17 on day 2, 14 and 23 on day 3, labs and the notification case on days 4–5.
+Lessons are grouped in blocks: 7–9 and the rate limiting lab on day 1, 16–17 on day 2, 14 and 23 on day 3, labs and the notification case on days 4–5.
 
 | # | Topic | Case | Lab | Status |
 | --- | --- | --- | --- | --- |
 | 7 | [Load balancers and reverse proxies](https://fidelissauro.dev/load-balancing/) | | | todo |
-| 8 | [API gateway](https://fidelissauro.dev/api-gateway/) | | | todo |
+| 8 | [API gateway](https://fidelissauro.dev/api-gateway/) | | 09: rate limiting per API key in Fastify with Redis (token bucket vs sliding window, 429 with `Retry-After`), on the day 1 afternoon | todo |
 | 9 | [Backend for frontend](https://fidelissauro.dev/bffs/) | Live delivery tracking (frontend) | 08: live tracking screen over WebSocket (reconnect with backoff, stale data, optimistic updates), done first; 07: NestJS BFF with timeouts, retry and a circuit breaker, moves to week 5 if late | todo |
 | 16 | [Sharding](https://fidelissauro.dev/sharding/) | | | todo |
 | 17 | [Replication](https://fidelissauro.dev/replicacao/) | | | todo |
@@ -68,6 +69,7 @@ If a week runs tight, theory comes first. NestJS labs can fall back to plain Fas
 | Mock interview 2: frontend design and architecture | todo |
 | Mock interview 3: high-level design with pushback | todo |
 | Voting system, 45-min version (if time allows) | todo |
+| Email sending API, 45-min version (if time allows) | todo |
 | Catch-up on anything left from weeks 1–4 | todo |
 | Summary of what I learned in phase 1 | todo |
 
