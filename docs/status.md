@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-11-09
+Last updated: 2026-11-10
 
 ## Done
 
@@ -8,13 +8,14 @@ Last updated: 2026-11-09
 - Plan set: phase 1 (Nov 9 – Dec 11) follows the course lesson order in weeks 1–4, then week 5 for mock interviews and catch-up; phase 2 (from mid-December) covers the remaining lessons, one per week. See the README.
 - Lessons 1 and 2 done on Nov 9: [network protocols](../notes/01-network-protocols.md) and [storage and I/O](../notes/02-storage-and-io.md).
 - Lab 01 started: [Docker Compose](../labs/01-index-and-cache/docker-compose.yml) with Postgres and Redis, a Fastify `GET /hello` route, the API in a container, and `POST /links` with schema validation.
-- Lesson 3 prepared: [notes/03-cap-acid-base-pacelc.md](../notes/03-cap-acid-base-pacelc.md) has the reading list and self-check questions. The "In my words" sections are empty.
-- Case 1 prepared: [cases/01-link-shortener/design.md](../cases/01-link-shortener/design.md) has the statement summary and link. Design sections are empty.
+- Lesson 3 done on Nov 10: [CAP, ACID, BASE, PACELC](../notes/03-cap-acid-base-pacelc.md), with ACID shown in Postgres and the CAP and PACELC choices shown with a Redis replica.
+- Case 1, link shortener, 20-minute guided version done on Nov 10: requirements, estimates for the MVP and the data model. The [design](../cases/01-link-shortener/design.md) is still empty; it gets written in the 45-minute version.
+- Lab 01: `POST /links` stores a random slug in memory, `GET /:slug` redirects with 302 or returns 404, and pino redacts the `authorization` and `x-api-key` headers.
 
 ## Next step
 
-1. Tue Nov 10, lesson 3 (CAP, ACID, BASE, PACELC) and the link shortener in its 20-minute guided version.
-2. Lab 01: more Fastify routes and pino logs. Schema validation was done early, on Nov 9.
+1. Wed Nov 11, lesson 4 (databases and indexing).
+2. Lab 01: move links to Postgres with `pg`, break with a slow query with no index, fix with the index and compare with `EXPLAIN ANALYZE`.
 
 ## Rhythm
 
