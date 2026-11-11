@@ -1,5 +1,14 @@
 import Fastify from 'fastify';
 import crypto from 'node:crypto';
+import pg from 'pg';
+
+const connectionString = process.env.DATABASE_URL;
+
+const { Pool } = pg;
+
+const pool = new Pool({
+    connectionString
+});
 
 const app = Fastify({
     logger: {
@@ -7,8 +16,6 @@ const app = Fastify({
         redact: ['headers.authorization', 'headers["x-api-key"]']
     }
 });
-
-const links: Map<string, string> = new Map();
 
 app.get('/hello', async(req, reply) => {
     return {
@@ -31,22 +38,35 @@ app.post('/links', { schema: {body: {
 
     const slug = crypto.randomBytes(10).toString('base64url');
 
+    await pool.query('INSERT INTO links(slug, url) VALUES($1, $2)', [slug, url]);
+    
     req.log.info({ slug }, 'slug created');
-
-    links.set(slug, url)
 
     return reply.code(201).send({slug});
 });
 
 app.get('/:slug', async(req, reply) => {
     const {slug} = req.params as { slug: string}
-    const requestedLink = links.get(slug);
 
-    if(requestedLink) {
-        return reply.redirect(requestedLink, 302)
+    const res = await pool.query('SELECT url FROM links WHERE slug = $1', [slug]);
+
+    if(res.rows.length > 0) {
+        return reply.redirect(res.rows[0].url, 302)
     }
 
     return reply.code(404).send({message: 'Link not found'});
-})
+});
+
+await pool.query(`
+    CREATE TABLE IF NOT EXISTS links (
+        slug            text PRIMARY KEY,
+        url             text NOT NULL,
+        created_at      timestamptz DEFAULT now() NOT NULL
+    )
+`);
+
+app.addHook('onClose', async () => {
+    await pool.end();
+});
 
 await app.listen({ port: 3000, host: '0.0.0.0'});
