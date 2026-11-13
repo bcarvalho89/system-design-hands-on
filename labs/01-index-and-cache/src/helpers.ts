@@ -1,0 +1,1 @@
+export const buildLinkRedisKey = (slug: string) => `link:${slug}`;
