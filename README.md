@@ -22,8 +22,8 @@ Status: `todo`, `doing`, `done`. The number is the lesson number in the course o
 | 1 | [Network protocols](https://fidelissauro.dev/protocolos-de-rede/) ([note](notes/01-network-protocols.md)) | | 01: Fastify from scratch (routes, schema validation, plugins, hooks, pino) | doing |
 | 2 | [Storage and I/O](https://fidelissauro.dev/storage/) ([note](notes/02-storage-and-io.md)) | | | done |
 | 3 | [CAP, ACID, BASE, PACELC](https://fidelissauro.dev/teorema-cap/) ([note](notes/03-cap-acid-base-pacelc.md)) | [Link shortener](cases/01-link-shortener/design.md) | | doing |
-| 4 | [Databases and indexing](https://fidelissauro.dev/databases/) | | 01: indexes with `pg` (slow query, then the index) | todo |
-| 5 | [Caching](https://fidelissauro.dev/caching/) ([note](notes/05-caching.md)) | | 01: cache-aside with `ioredis` | doing |
+| 4 | [Databases and indexing](https://fidelissauro.dev/databases/) ([note](notes/04-databases-and-indexing.md)) | | 01: indexes with `pg` (slow query, then the index) | done |
+| 5 | [Caching](https://fidelissauro.dev/caching/) ([note](notes/05-caching.md)) | | 01: cache-aside with `ioredis` | done |
 
 ### Week 2 (Nov 16–20): concurrency, communication and idempotency
 

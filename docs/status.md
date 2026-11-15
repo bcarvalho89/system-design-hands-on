@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-11-10
+Last updated: 2026-11-15
 
 ## Done
 
@@ -11,11 +11,17 @@ Last updated: 2026-11-10
 - Lesson 3 done on Nov 10: [CAP, ACID, BASE, PACELC](../notes/03-cap-acid-base-pacelc.md), with ACID shown in Postgres and the CAP and PACELC choices shown with a Redis replica.
 - Case 1, link shortener, 20-minute guided version done on Nov 10: requirements, estimates for the MVP and the data model. The [design](../cases/01-link-shortener/design.md) is still empty; it gets written in the 45-minute version.
 - Lab 01: `POST /links` stores a random slug in memory, `GET /:slug` redirects with 302 or returns 404, and pino redacts the `authorization` and `x-api-key` headers.
+- Lesson 4 done on Nov 11: databases and indexing, measured in Postgres (full scan vs B-tree, hash, write cost of indexes, GIN with trigrams). The [note](../notes/04-databases-and-indexing.md) was finished on Nov 15; topics 5–8 of "In my words" were drafted by Claude and get rewritten in the weekly review.
+- Lab 01 on Nov 11: links stored in Postgres with `pg` (pool, parameterized queries). With 1M rows and no index on `slug`, the redirect ran at 113 req/s with a p50 of 82 ms. After `PRIMARY KEY (slug)`: 5,197 req/s with a p50 of 1 ms (autocannon, 10 connections, 10 s, one run).
+- Lesson 5 done on Nov 13: [caching](../notes/05-caching.md), in 6 blocks with Redis measurements (single `GET` vs primary key lookup, `TTL`, eviction with `noeviction` vs `allkeys-lru`).
+- Lab 01 cache-aside on Nov 13: `GET /:slug` reads Redis first, `PATCH /links/:slug` updates then deletes the key, and single-flight cuts a 100-request stampede on a cold key from 100 queries to 1. Six tests with `node:test` and `app.inject`, and a [README](../labs/01-index-and-cache/README.md) with the measured numbers.
 
 ## Next step
 
-1. Wed Nov 11, lesson 4 (databases and indexing).
-2. Lab 01: move links to Postgres with `pg`, break with a slow query with no index, fix with the index and compare with `EXPLAIN ANALYZE`.
+1. Sun Nov 15: weekly review. Notes 1–5 in my own words, including topics 5–8 of "In my words" in note 4.
+2. Sun Nov 15 morning: link shortener case, 45-minute version, then "What I got wrong".
+3. Mon Nov 16: week 2 starts.
+4. Sun Nov 15, after the case: bring lab 01 in line with the new layout in `labs/README.md` (routes and clients as Fastify plugins, a `tsconfig.json` and `tsc --noEmit`). The plugin part is still on lab 01's Fastify list.
 
 ## Rhythm
 
@@ -57,7 +63,7 @@ Optional, one day, only if phase 1 is done:
 The repo stays unpublished until all of these are done. Then remind Bruno; he decides when to make it public and pin it.
 
 - [ ] Notes for lessons 1–5, in his own words.
-- [ ] Lab 01 (index and cache) runs with `docker compose up`, has tests, and its README has measured numbers with how they were measured.
+- [x] Lab 01 (index and cache) runs with `docker compose up`, has tests, and its README has measured numbers with how they were measured.
 - [ ] Link shortener case: design, diagram and "What I got wrong".
 - [ ] Nothing private: no company names, no comparisons with past employers' code.
 - [ ] Add CPU and RAM to the measured numbers in notes 01 and 02.
