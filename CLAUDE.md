@@ -24,6 +24,8 @@ Bruno asked for a very hands-on, example-driven approach.
 
 - Labs also teach the Node stack (Fastify, NestJS, BullMQ, `pg`, `ioredis`, Node internals). Teach only what the current lab needs, in the same concept → example → break → fix order. `labs/README.md` lists the stack for each lab.
 - If a week runs tight, theory comes first, and a NestJS lab can fall back to plain Fastify.
+- A test counts only after it has been seen failing with the fix turned off.
+- Lab code follows current Node and Fastify practice for structure and tests, as listed in `labs/README.md`.
 
 ## Cases
 
@@ -37,6 +39,7 @@ Focus areas, in order: separating write/ingestion from read/query paths, choosin
 ## Rules
 
 - Never invent metrics. Only publish numbers Bruno measured, and say how (tool, hardware, dataset, run count). Estimates in designs are labeled as estimates.
+- Compare against a baseline run in the same session, not a number from an earlier day.
 - Course material and case statements come from `msfidelis/linuxtips-curso-descomplicando-o-system-design`, which has no license: link to them and summarize in our own words. Never copy their text or diagrams.
 - Link to Bruno's fork, `https://github.com/bcarvalho89/linuxtips-curso-descomplicando-o-system-design`, not the original, so links keep working. Credit the original author in the Sources section.
 - No former employers, private projects or personal data in this repo.

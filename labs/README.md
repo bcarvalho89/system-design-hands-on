@@ -9,6 +9,23 @@ Small runnable projects, each testing one idea.
 - Tests show the behavior (for example, a duplicate message is processed once).
 - Each lab's README has: the question it answers, how to run it, and results.
 
+### Code layout
+
+Follows the [Fastify testing guide](https://fastify.dev/docs/latest/Guides/Testing/) and its plugin model:
+
+- `src/app.ts` exports `buildApp(options)`, which creates the Fastify instance with no side effects at import time. `src/server.ts` reads and checks the environment, then calls `listen`.
+- Routes live in plugins under `src/routes/`, registered with `app.register`.
+- Shared clients (`pg` pool, Redis) are plugins wrapped with `fastify-plugin` that decorate the instance and close themselves in `onClose`.
+- Configuration comes from environment variables, checked at startup.
+- `tsc --noEmit` checks types. Node only strips types when it runs `.ts` files; it doesn't check them.
+
+### Tests
+
+- `node:test` and `node:assert/strict`, no extra test framework.
+- Integration tests with `app.inject()` against the real Postgres and Redis from Compose. Files in `test/`, named `*.test.ts`, run with `npm test`.
+- Each test creates its own data (a fresh slug, for example) and doesn't depend on the order tests run in.
+- Resources a test opens are closed with `t.after()`, so a failing assert doesn't leave the run hanging.
+
 ## Results
 
 Only numbers that came out of an actual run. Next to each number, write:
