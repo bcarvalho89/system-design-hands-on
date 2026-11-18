@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-11-15
+Last updated: 2026-11-18
 
 ## Done
 
@@ -19,11 +19,21 @@ Last updated: 2026-11-15
 - Weekly review on Nov 15: notes 1–5 read again. Topics 5–8 of "In my words" in note 4 were drafted by Claude and reviewed by me.
 - Link shortener case on Nov 15, semi-guided and untimed: the [design](../cases/01-link-shortener/design.md) has sections 1–9, with the redirect path and the click path kept apart (queue, batched writes, hourly counts, idempotent updates by `batch_id`). The diagram is text only for now.
 
+- Lesson 11 done on Nov 16: [concurrency and parallelism](../notes/11-concurrency-and-parallelism.md), in 6 blocks with measurements: thread count of a Node process, I/O vs CPU work under `Promise.all`, a lost update on an in-memory counter and in Postgres, fixed with an atomic conditional update, `SELECT ... FOR UPDATE` and a `version` column, an in-memory mutex and semaphore, and a deadlock caught by Postgres.
+- Lab 02 started on Nov 16: Fastify app with `GET /health` and a CPU-bound `GET /cpu`. Under `autocannon` (10 connections) `/cpu` served 5 req/s and `/health` waited 5.4 s, more than the 2 s predicted. Over a reused keep-alive connection `/health` took 1.2–3.1 s, and over a new connection 4.9–5.4 s (3 runs): a new connection waits an extra event loop turn to be accepted.
+
+- Lesson 12 started on Nov 17: [synchronous communication](../notes/12-synchronous-communication.md), blocks 1–4. In a chain of three local services with a 300 ms tail, latency added up to 305–337 ms (3 runs). With the tail service hung and no explicit timeout, the request failed only after 300.8 s, which is the default `headersTimeout` of Node's `fetch` (1 run). With explicit timeouts (800 ms and 1200 ms), it failed in 825 ms with a 502, after a fix to check `res.ok`. With a 500 ms client timeout and 3 tries against a 1 s handler, `POST` created 3 orders and `PUT` left 1 (1 run each). Also covered: REST, polling vs webhooks, gRPC and protobuf.
+
+- Lesson 12 done on Nov 18: WebSockets (upgrade with `101`; with two instances a message did not cross to the other instance's client, and stopping an instance dropped all its clients at once) and GraphQL (N+1: 51 queries for 50 orders and 1,001 for 1,000, down to 2 with DataLoader). gRPC reviewed. The [note](../notes/12-synchronous-communication.md) is finished; the GraphQL part of "In my words" was written by Claude at my request.
+- Lab 02 done on Nov 18: `/cpu-worker` (new worker per request), `/cpu-pool` (`piscina`), `cluster` and `UV_THREADPOOL_SIZE`, 5 tests and a [README](../labs/02-node-internals/README.md). Same session, `autocannon` with 10 connections and `ms=200`: one process 4.91 req/s with `/health` at 5.43 s; `cluster` with 4 processes 19.61 req/s and 1.25 s; new worker per request 38.9 req/s and 23 ms; `piscina` with `minThreads: 10` 49 req/s and 12 ms. With default settings the pool gave 41.3 req/s, because `idleTimeout` is 0 and threads above the minimum died between requests. `pbkdf2` with 8 connections: 30.3 req/s with a libuv pool of 4, 46.5 with 8 (6 physical cores).
+- Lesson 13 started on Nov 18: [asynchronous communication](../notes/13-asynchronous-communication.md), blocks 1–3. Redis Streams labs: one event to a topic gave 1 email with three replicas in one consumer group and 3 with one group per replica; a consumer that died after the work and before the ack sent the email twice, and one that acked first sent none (1 run each).
+
 ## Next step
 
-1. Mon Nov 16: week 2 starts (lesson 11, lab 02).
-2. Link shortener: draw the diagram in draw.io (`diagram.drawio` and `diagram.png`) and compare with a reference solution. The timed 45-minute version moves to week 5.
-3. Lab 01: bring it in line with the new layout in `labs/README.md` (routes and clients as Fastify plugins, a `tsconfig.json` and `tsc --noEmit`). Moves to week 2 or the week 3 catch-up weekend.
+1. Thu Nov 19: finish lesson 13 (block 4 on retries and DLQ, block 5 on Kafka, block 6 on AMQP, MQTT, batch and streaming, the article), then BullMQ first contact, lesson 21, and lab 03 part 1 in the evening. Each lab day now opens with 20–30 min of Node fundamentals; for lab 03, promises and `EventEmitter`.
+2. Fri Nov 20: lab 03 part 2, email sending API case, lab 04, and the item view tracking case in the evening (moved from Nov 18).
+3. Link shortener: draw the diagram in draw.io (`diagram.drawio` and `diagram.png`) and compare with a reference solution. The timed 45-minute version moves to week 5.
+4. Lab 01: bring it in line with the new layout in `labs/README.md` (routes and clients as Fastify plugins, a `tsconfig.json` and `tsc --noEmit`). Moves to the week 3 catch-up weekend.
 
 ## Rhythm
 

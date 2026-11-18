@@ -6,7 +6,7 @@ System design labs: runnable experiments and interview-style case designs, follo
 - **Cases**: timed designs (45 minutes) for problems like a link shortener, a checkout saga or a notification system, then a review against a reference and a list of what I got wrong.
 - **Notes**: one per lesson, in my own words.
 
-The lessons follow the order of the free material from the [Descomplicando o System Design](https://github.com/bcarvalho89/linuxtips-curso-descomplicando-o-system-design#materiais-de-aula) course (slides and articles by Matheus Fidelis).
+The lessons come from the free material of the [Descomplicando o System Design](https://github.com/bcarvalho89/linuxtips-curso-descomplicando-o-system-design#materiais-de-aula) course (slides and articles by Matheus Fidelis). Phase 1 groups them by theme, so notes keep the course lesson number and can skip numbers.
 
 - **Phase 1** (Nov 9 – Dec 11): 5 weeks. Weeks 1–4 cover 20 lessons; week 5 is for mock interviews and catch-up.
 - **Phase 2** (from mid-December into January): about one lesson per week, applied to my own projects, starting with [FaroLar](https://github.com/bcarvalho89/farolar).
@@ -29,9 +29,9 @@ Status: `todo`, `doing`, `done`. The number is the lesson number in the course o
 
 | # | Topic | Case | Lab | Status |
 | --- | --- | --- | --- | --- |
-| 11 | [Concurrency and parallelism](https://fidelissauro.dev/concorrencia-paralelismo/) | | 02: Node internals (event loop, blocking, `worker_threads`, `cluster`, measured with `autocannon`) | todo |
-| 12 | [Synchronous communication](https://fidelissauro.dev/padroes-de-comunicacao-sincronos/) | Email sending API, 20-min guided version: a control plane that accepts and enqueues, a data plane that sends, per-message status, signed webhooks (HMAC) with retries to a customer endpoint that is down | | todo |
-| 13 | [Asynchronous communication](https://fidelissauro.dev/mensageria-eventos-streaming/) | Item view tracking: 1M events/month, then 1B | 04: event ingestion pipeline in Fastify (HTTP → queue → batched writes → pre-aggregated read table, kept apart from ingestion) | todo |
+| 11 | [Concurrency and parallelism](https://fidelissauro.dev/concorrencia-paralelismo/) | | 02: Node internals (event loop, blocking, `worker_threads`, `cluster`, measured with `autocannon`) | done |
+| 12 | [Synchronous communication](https://fidelissauro.dev/padroes-de-comunicacao-sincronos/) | Email sending API, 20-min guided version: a control plane that accepts and enqueues, a data plane that sends, per-message status, signed webhooks (HMAC) with retries to a customer endpoint that is down | | doing |
+| 13 | [Asynchronous communication](https://fidelissauro.dev/mensageria-eventos-streaming/) | Item view tracking: 1M events/month, then 1B | 04: event ingestion pipeline in Fastify (HTTP → queue → batched writes → pre-aggregated read table, kept apart from ingestion) | doing |
 | 21 | [Resilience and idempotency](https://fidelissauro.dev/resiliencia/) | | 03: idempotent consumer with BullMQ (retry, backoff, DLQ), plus an `Idempotency-Key` header on the API and a client with retry, exponential backoff and jitter | todo |
 
 ### Week 3 (Nov 23–27): services and distributed transactions

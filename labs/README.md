@@ -18,6 +18,7 @@ Follows the [Fastify testing guide](https://fastify.dev/docs/latest/Guides/Testi
 - Shared clients (`pg` pool, Redis) are plugins wrapped with `fastify-plugin` that decorate the instance and close themselves in `onClose`.
 - Configuration comes from environment variables, checked at startup.
 - `tsc --noEmit` checks types. Node only strips types when it runs `.ts` files; it doesn't check them.
+- Node 26 also strips types in files run by `worker_threads` and `piscina`, so a worker can be a `.ts` file with no build step.
 
 ### Tests
 
