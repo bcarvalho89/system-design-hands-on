@@ -9,12 +9,13 @@ import { msSchema } from '../schemas/index.ts';
 
 const pbkdf2Async = promisify(pbkdf2);
 
-const pool = new Piscina({
-    filename: new URL('../workers/busy-pool.ts', import.meta.url).href,
-    minThreads: 10
-});
-
 const routes: FastifyPluginAsync = async (app) => {
+    const pool = new Piscina({
+        filename: new URL('../workers/busy-pool.ts', import.meta.url).href,
+        minThreads: 10
+    });
+    app.addHook('onClose', () => pool.destroy());
+
     app.get('/health', (req, reply) => {
 
         return {
