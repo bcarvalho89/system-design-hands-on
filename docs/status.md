@@ -1,11 +1,11 @@
 # Status
 
-Last updated: 2026-11-18
+Last updated: 2026-11-19
 
 ## Done
 
 - Repo created with layout, README, working method (`CLAUDE.md`) and templates. First commit on 2026-11-06.
-- Plan set: phase 1 (Nov 9 – Dec 11) follows the course lesson order in weeks 1–4, then week 5 for mock interviews and catch-up; phase 2 (from mid-December) covers the remaining lessons, one per week. See the README.
+- Plan set: phase 1 (Nov 9 – Dec 11, moved to Dec 16 on Nov 19) follows the course lesson order in weeks 1–4, then week 5 for mock interviews and catch-up; phase 2 (from mid-December) covers the remaining lessons, one per week. See the README.
 - Lessons 1 and 2 done on Nov 9: [network protocols](../notes/01-network-protocols.md) and [storage and I/O](../notes/02-storage-and-io.md).
 - Lab 01 started: [Docker Compose](../labs/01-index-and-cache/docker-compose.yml) with Postgres and Redis, a Fastify `GET /hello` route, the API in a container, and `POST /links` with schema validation.
 - Lesson 3 done on Nov 10: [CAP, ACID, BASE, PACELC](../notes/03-cap-acid-base-pacelc.md), with ACID shown in Postgres and the CAP and PACELC choices shown with a Redis replica.
@@ -28,12 +28,14 @@ Last updated: 2026-11-18
 - Lab 02 done on Nov 18: `/cpu-worker` (new worker per request), `/cpu-pool` (`piscina`), `cluster` and `UV_THREADPOOL_SIZE`, 5 tests and a [README](../labs/02-node-internals/README.md). Same session, `autocannon` with 10 connections and `ms=200`: one process 4.91 req/s with `/health` at 5.43 s; `cluster` with 4 processes 19.61 req/s and 1.25 s; new worker per request 38.9 req/s and 23 ms; `piscina` with `minThreads: 10` 49 req/s and 12 ms. With default settings the pool gave 41.3 req/s, because `idleTimeout` is 0 and threads above the minimum died between requests. `pbkdf2` with 8 connections: 30.3 req/s with a libuv pool of 4, 46.5 with 8 (6 physical cores).
 - Lesson 13 started on Nov 18: [asynchronous communication](../notes/13-asynchronous-communication.md), blocks 1–3. Redis Streams labs: one event to a topic gave 1 email with three replicas in one consumer group and 3 with one group per replica; a consumer that died after the work and before the ack sent the email twice, and one that acked first sent none (1 run each).
 
+- Lesson 13 done on Nov 19: blocks 4–6. Retries in an in-memory queue: immediate retry to the head tried the broken message 4,489 times in 5 s and the message behind it never ran; with 4 tries and 100/200/400 ms backoff, it ran at 7 ms and the broken one reached the DLQ at 706 ms. Kafka (`apache/kafka:4.1.0`, `kafkajs`): 3 partitions and 5 consumers gave 3 working and 2 idle; stopping one paused every partition for about 7 s (eager rebalance); replay with a new group and with an offset reset. RabbitMQ topic exchange routing checked against 4 routing keys. MQTT and batch vs streaming without a lab. The [note](../notes/13-asynchronous-communication.md) is finished; the article was not read (its extra topics are in the note's open questions). 1 run each.
+
 ## Next step
 
-1. Thu Nov 19: finish lesson 13 (block 4 on retries and DLQ, block 5 on Kafka, block 6 on AMQP, MQTT, batch and streaming, the article), then BullMQ first contact, lesson 21, and lab 03 part 1 in the evening. Each lab day now opens with 20–30 min of Node fundamentals; for lab 03, promises and `EventEmitter`.
-2. Fri Nov 20: lab 03 part 2, email sending API case, lab 04, and the item view tracking case in the evening (moved from Nov 18).
-3. Link shortener: draw the diagram in draw.io (`diagram.drawio` and `diagram.png`) and compare with a reference solution. The timed 45-minute version moves to week 5.
-4. Lab 01: bring it in line with the new layout in `labs/README.md` (routes and clients as Fastify plugins, a `tsconfig.json` and `tsc --noEmit`). Moves to the week 3 catch-up weekend.
+1. Fri Nov 20 (holiday, light day): Node fundamentals (promises and `EventEmitter`), BullMQ first contact, and the lesson 13 article (complete the note from it). If there is time, lesson 21 next.
+2. Rescheduled plan below (moved 3 working days on Nov 19, no content dropped).
+3. Link shortener: the draw.io diagram is done; compare the design with a reference solution in the Dec 10–16 catch-up. The timed 45-minute version is in the same block.
+4. Lab 01: bring it in line with the new layout in `labs/README.md` (routes and clients as Fastify plugins, a `tsconfig.json` and `tsc --noEmit`). Goes to the Dec 10–16 catch-up.
 
 ## Rhythm
 
@@ -52,6 +54,27 @@ Weekdays, about 4h45 of system design a day: theory in the morning, lab or case 
 No mock interview in week 1. Adjust as needed, and write the real dates here as things get done.
 
 ## Later weeks (summary)
+
+Rescheduled on Nov 19, no content dropped:
+
+| Day | Content |
+| --- | --- |
+| Mon Nov 23 | Lesson 21; lab 03 part 1 (idempotent consumer, retry, backoff, DLQ) |
+| Tue Nov 24 | Lab 03 part 2 (`Idempotency-Key`, client with retry, backoff and jitter); email sending API case, 20-min guided version |
+| Wed Nov 25 | Lab 04 (event ingestion, parts 1 and 2); item view tracking case (1M, then 1B) |
+| Thu Nov 26 | Lesson 6 (monoliths and microservices) and optimistic vs pessimistic locks; lab 06, break it |
+| Fri Nov 27 | Distributed locks; lab 06, fix it (three strategies compared, fencing token) |
+| Mon Nov 30 | Lesson 19 (saga); lab 05, orchestration in NestJS |
+| Tue Dec 1 | Lesson 20 (event sourcing); lab 05, choreography with Fastify and comparison |
+| Wed Dec 2 | Lesson 18 (CQRS); food delivery case (checkout saga and distributed inventory if time allows) |
+| Thu Dec 3 | Lessons 7, 8, 9; lab 09 (rate limiting) |
+| Fri Dec 4 | Lessons 16, 17 |
+| Mon Dec 7 | Lessons 14, 23; voting system case, 20-min guided version |
+| Tue Dec 8 | Lab 08 and live tracking case; start lab 07 |
+| Wed Dec 9 | Finish lab 07; notification system case |
+| Thu Dec 10 – Wed Dec 16 | Old week 5, same order: mock 1, mock 2, catch-up with the 45-min cases, mock 3 and the phase 1 summary. The catch-up days also take the lab 01 refactor and the link shortener comparison with a reference |
+
+Original plan, kept for reference:
 
 - Week 2 (Nov 16–20), lessons 11, 12, 13, 21: lab 02 (Node internals with `autocannon`), lab 03 (idempotent consumer with BullMQ, plus an `Idempotency-Key` header on the API and a client with retry, exponential backoff and jitter), lab 04 (event ingestion pipeline in Fastify; may spill into the weekend). Cases: email sending API in its 20-minute guided version (control plane and data plane, per-message status, signed webhooks with retries; it replaces the bookstore checkout); item view tracking at 1M events/month (under 1/s, start simple), then 1B.
 - Week 3 (Nov 23–27), lessons 6, 18, 19, 20, plus a dedicated block on distributed locks (Tue 24: `SET NX` with TTL, safe release, fencing tokens, Redlock, and when not to use one; lesson 18 moves to Fri 27): lab 05 (saga orchestration in NestJS vs choreography with Fastify; NestJS can fall back to Fastify), lab 06 (courier assignment: optimistic locking, pessimistic locking and a Redis lock compared, reproducing a lock that expires while its holder is paused and fixing it with a fencing token; Drizzle for schema and migrations, lock queries explicit; plain `pg` if the week runs tight). Weekend of Nov 28–29 is catch-up if the week runs late. Cases: distributed checkout with saga; food delivery flash promo, choreography vs orchestration; distributed inventory.
