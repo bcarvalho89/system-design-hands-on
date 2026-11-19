@@ -76,9 +76,9 @@ The repo stays unpublished until all of these are done. Then remind Bruno; he de
 
 - [x] Notes for lessons 1–5, in his own words.
 - [x] Lab 01 (index and cache) runs with `docker compose up`, has tests, and its README has measured numbers with how they were measured.
-- [ ] Link shortener case: design, diagram and "What I got wrong". Design and "What I got wrong" done on Nov 15; the draw.io diagram is missing.
+- [x] Link shortener case: design, diagram and "What I got wrong". Design and "What I got wrong" done on Nov 15; draw.io diagram on Nov 19.
 - [ ] Nothing private: no company names, no comparisons with past employers' code.
-- [ ] Add CPU and RAM to the measured numbers in notes 01 and 02.
+- [x] Add CPU and RAM to the measured numbers in notes 01 and 02.
 - [ ] Bruno reviewed every commit.
 
 ## Decisions

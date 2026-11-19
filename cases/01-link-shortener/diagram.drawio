@@ -1,0 +1,83 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="link-shortener" name="Link shortener">
+    <mxGraphModel dx="1414" dy="743" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1000" pageHeight="780" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t1" parent="1" style="text;html=1;fontStyle=1;align=left;verticalAlign=middle;fontColor=#000000;" value="Redirect path (synchronous)" vertex="1">
+          <mxGeometry height="30" width="260" x="40" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t2" parent="1" style="text;html=1;fontStyle=1;align=left;verticalAlign=middle;fontColor=#000000;" value="Click path (asynchronous, may lag up to 5 min)" vertex="1">
+          <mxGeometry height="30" width="340" x="40" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="visitor" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;fontColor=#000000;strokeColor=#000000;" value="Visitor" vertex="1">
+          <mxGeometry height="60" width="30" x="60" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="client" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;fontColor=#000000;strokeColor=#000000;" value="Agency client&lt;br&gt;(API key)" vertex="1">
+          <mxGeometry height="60" width="30" x="60" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="lb" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#000000;" value="Load balancer" vertex="1">
+          <mxGeometry height="60" width="130" x="220" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="api" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#000000;" value="&lt;b&gt;API&lt;/b&gt;&lt;br&gt;N stateless instances" vertex="1">
+          <mxGeometry height="80" width="170" x="440" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="redis" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=10;fillColor=#f8cecc;strokeColor=#b85450;fontColor=#000000;" value="&lt;b&gt;Redis&lt;/b&gt;&lt;br&gt;cache-aside, TTL ≤ expire_at&lt;br&gt;negative cache ~30 s" vertex="1">
+          <mxGeometry height="90" width="200" x="760" y="145" as="geometry" />
+        </mxCell>
+        <mxCell id="pg" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=10;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#000000;" value="&lt;b&gt;Postgres&lt;/b&gt;&lt;br&gt;client, link (slug PK),&lt;br&gt;clicks_hourly, processed_batches" vertex="1">
+          <mxGeometry height="100" width="200" x="760" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="queue" parent="1" style="shape=process;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontColor=#000000;" value="&lt;b&gt;Queue&lt;/b&gt;&lt;br&gt;partitioned by slug" vertex="1">
+          <mxGeometry height="60" width="170" x="440" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="workers" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontColor=#000000;" value="&lt;b&gt;Workers&lt;/b&gt;&lt;br&gt;one per partition&lt;br&gt;batch: 1,000 clicks or 1 s" vertex="1">
+          <mxGeometry height="70" width="170" x="440" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="obj" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=10;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#000000;" value="&lt;b&gt;Object storage&lt;/b&gt;&lt;br&gt;raw click events, 90-day retention" vertex="1">
+          <mxGeometry height="80" width="190" x="160" y="575" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="visitor" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontColor=#000000;strokeColor=#000000;labelBackgroundColor=#FFFFFF;" target="lb" value="GET /{slug}">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="client" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontColor=#000000;strokeColor=#000000;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0.5;entryY=1;" target="lb" value="POST /api/links&lt;br&gt;GET /api/links/{slug}/stats">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="lb" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;" target="api">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="api" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontColor=#000000;strokeColor=#000000;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="redis" value="1. GET slug">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="api" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontColor=#000000;strokeColor=#000000;labelBackgroundColor=#FFFFFF;exitX=0.85;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="pg" value="2. on miss: SELECT by slug,&lt;br&gt;then SET in Redis (single-flight)&lt;br&gt;stats: SUM clicks_hourly by day">
+          <mxGeometry relative="1" x="0.3909" y="-30" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="585" y="350" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="api" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;fontColor=#000000;strokeColor=#000000;labelBackgroundColor=#FFFFFF;exitX=0.35;exitY=1;exitDx=0;exitDy=0;entryX=0.35;entryY=0;entryDx=0;entryDy=0;" target="queue" value="3. publish click&lt;br&gt;(short timeout, never blocks)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="api" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;fontColor=#000000;strokeColor=#000000;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="visitor" value="302 Location: &amp;lt;url&amp;gt;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="525" y="100" />
+              <mxPoint x="75" y="100" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="queue" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontColor=#000000;strokeColor=#000000;labelBackgroundColor=#FFFFFF;" target="workers" value="consume">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="workers" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontColor=#000000;strokeColor=#000000;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="pg" value="clicks_hourly += n and batch_id,&lt;br&gt;in one transaction">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="workers" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontColor=#000000;strokeColor=#000000;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="obj" value="raw events">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

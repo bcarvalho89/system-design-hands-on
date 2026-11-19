@@ -106,7 +106,9 @@ Stats path
 Client ──GET /api/links/{slug}/stats──▶ API ──▶ Postgres: clicks_hourly, summed by day
 ```
 
-TODO: draw it in draw.io (`diagram.drawio` and `diagram.png`).
+![Link shortener: redirect, click and stats paths](diagram.png)
+
+Source: [diagram.drawio](diagram.drawio), editable in draw.io.
 
 ## 6. Deep dives
 

@@ -57,7 +57,7 @@ RAID 10: combines RAID 0 and RAID 1. Spreads the data evenly and then mirrors it
 
 ## Where I've seen it
 
-Measured with `dd if=/dev/zero bs=X count=N oflag=dsync` on my machine under WSL2 (ext4 on a virtual disk), on 2026-11-09, one run each. This shows the mechanism and is not a disk benchmark.
+Measured with `dd if=/dev/zero bs=X count=N oflag=dsync` on my machine under WSL2 (ext4 on a virtual disk), on 2026-11-09, one run each. Machine: AMD Ryzen 5 5500 (6 cores, 12 threads) and 16 GB of RAM, with WSL2 limited to 8 GB; the virtual disk sits on a SATA SSD (Kingston SV300). This shows the mechanism and is not a disk benchmark.
 
 | Write size | Operations | Time | IOPS | Throughput |
 | --- | --- | --- | --- | --- |

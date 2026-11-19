@@ -55,7 +55,7 @@ With a low DNS TTL, the resolver does the full lookup more often. The benefit is
 
 ## Where I've seen it
 
-Measured with `curl -w` timing variables against the article page, on my machine under WSL2, on 2026-11-09. A few runs only, so these show the mechanism and are not a benchmark.
+Measured with `curl -w` timing variables against the article page, on my machine under WSL2, on 2026-11-09. Machine: AMD Ryzen 5 5500 (6 cores, 12 threads) and 16 GB of RAM, with WSL2 limited to 8 GB; home internet connection. A few runs only, so these show the mechanism and are not a benchmark.
 
 - **Where the time goes:** 5 requests on new connections took 18 to 461 ms in DNS, about 9 to 14 ms in TCP and 18 to 33 ms in TLS. The total went from 75 to 534 ms for the same page.
 - **Connection reuse:** 3 requests in one `curl` command took 524, 20 and 16 ms. The last two opened no connection and paid no DNS, TCP or TLS.
