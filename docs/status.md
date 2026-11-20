@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-11-19
+Last updated: 2026-11-20
 
 ## Done
 
@@ -55,19 +55,19 @@ No mock interview in week 1. Adjust as needed, and write the real dates here as 
 
 ## Later weeks (summary)
 
-Rescheduled on Nov 19, no content dropped:
+Rescheduled on Nov 19, no content dropped. On Nov 20, two short topics outside the syllabus were added because job posts ask for them (AWS and serverless in concept, and auth), lab 03 got a payments-with-ledger scenario, and the food delivery case got a geospatial question:
 
 | Day | Content |
 | --- | --- |
-| Mon Nov 23 | Lesson 21; lab 03 part 1 (idempotent consumer, retry, backoff, DLQ) |
-| Tue Nov 24 | Lab 03 part 2 (`Idempotency-Key`, client with retry, backoff and jitter); email sending API case, 20-min guided version |
-| Wed Nov 25 | Lab 04 (event ingestion, parts 1 and 2); item view tracking case (1M, then 1B) |
+| Mon Nov 23 | Lesson 21; lab 03 part 1 (payments with a ledger: idempotent consumer, retry, backoff, DLQ) |
+| Tue Nov 24 | Lab 03 part 2 (`Idempotency-Key` on payments, client with retry, backoff and jitter); AWS and serverless in concept, 1 h; email sending API case, 20-min guided version, ending with "and if it were serverless?" |
+| Wed Nov 25 | Lab 04 (event ingestion, parts 1 and 2); item view tracking case (1M, then 1B), with the serverless question at both scales |
 | Thu Nov 26 | Lesson 6 (monoliths and microservices) and optimistic vs pessimistic locks; lab 06, break it |
 | Fri Nov 27 | Distributed locks; lab 06, fix it (three strategies compared, fencing token) |
 | Mon Nov 30 | Lesson 19 (saga); lab 05, orchestration in NestJS |
 | Tue Dec 1 | Lesson 20 (event sourcing); lab 05, choreography with Fastify and comparison |
-| Wed Dec 2 | Lesson 18 (CQRS); food delivery case (checkout saga and distributed inventory if time allows) |
-| Thu Dec 3 | Lessons 7, 8, 9; lab 09 (rate limiting) |
+| Wed Dec 2 | Lesson 18 (CQRS); food delivery case, with matching a courier by distance (geospatial index) as a question (checkout saga and distributed inventory if time allows) |
+| Thu Dec 3 | Lessons 7, 8, 9; auth, 1 h (OAuth2 and OIDC, sessions vs JWT, RBAC); lab 09 (rate limiting), kept small |
 | Fri Dec 4 | Lessons 16, 17 |
 | Mon Dec 7 | Lessons 14, 23; voting system case, 20-min guided version |
 | Tue Dec 8 | Lab 08 and live tracking case; start lab 07 |
@@ -87,7 +87,7 @@ Original plan, kept for reference:
 
 ## Phase 2 (from mid-December)
 
-About one lesson per week (10, 15, 22, 24–28), applied to my own projects. See the README.
+About one lesson per week (28 first, then 10, 15, 22, 24–27), applied to my own projects. See the README.
 
 Optional, one day, only if phase 1 is done:
 
