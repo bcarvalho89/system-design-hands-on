@@ -32,7 +32,7 @@ Status: `todo`, `doing`, `done`. The number is the lesson number in the course o
 | 11 | [Concurrency and parallelism](https://fidelissauro.dev/concorrencia-paralelismo/) | | 02: Node internals (event loop, blocking, `worker_threads`, `cluster`, measured with `autocannon`) | done |
 | 12 | [Synchronous communication](https://fidelissauro.dev/padroes-de-comunicacao-sincronos/) | Email sending API, 20-min guided version: a control plane that accepts and enqueues, a data plane that sends, per-message status, signed webhooks (HMAC) with retries to a customer endpoint that is down | | doing |
 | 13 | [Asynchronous communication](https://fidelissauro.dev/mensageria-eventos-streaming/) | Item view tracking: 1M events/month, then 1B | 04: event ingestion pipeline in Fastify (HTTP → queue → batched writes → pre-aggregated read table, kept apart from ingestion) | doing |
-| 21 | [Resilience and idempotency](https://fidelissauro.dev/resiliencia/) | | 03: payments with a ledger. Idempotent consumer with BullMQ (retry, backoff, DLQ), plus an `Idempotency-Key` header on the API and a client with retry, exponential backoff and jitter | todo |
+| 21 | [Resilience and idempotency](https://fidelissauro.dev/resiliencia/) | | 03: payments with a ledger. Idempotent consumer with BullMQ (retry, backoff, DLQ), plus an `Idempotency-Key` header on the API, and a webhook sender that signs each event with HMAC and retries with exponential backoff and jitter against a receiver that is down | todo |
 | – | AWS and serverless, in concept (outside the syllabus): what I studied mapped to SQS, SNS, Lambda, API Gateway and S3; cold starts, limits, database connections, cost at volume | Both cases above get an "and if it were serverless?" section | | todo |
 
 ### Week 3 (Nov 26 – Dec 2): services and distributed transactions
@@ -53,9 +53,9 @@ Lessons are grouped in blocks: 7–9 and the rate limiting lab on day 1, 16–17
 | # | Topic | Case | Lab | Status |
 | --- | --- | --- | --- | --- |
 | 7 | [Load balancers and reverse proxies](https://fidelissauro.dev/load-balancing/) | | | todo |
-| 8 | [API gateway](https://fidelissauro.dev/api-gateway/) | | 09: rate limiting per API key in Fastify with Redis (token bucket vs sliding window, 429 with `Retry-After`), on the day 1 afternoon | todo |
+| 8 | [API gateway](https://fidelissauro.dev/api-gateway/) | | 09: rate limiting per API key in Fastify with Redis (token bucket vs sliding window, 429 with `Retry-After`), on the day 1 afternoon; part 2, a rules engine where each block records its rule and reason, with false positives measured on labeled traffic | todo |
 | – | Auth (outside the syllabus): OAuth2 and OIDC, sessions vs JWT, RBAC, and where auth sits at the gateway | | | todo |
-| 9 | [Backend for frontend](https://fidelissauro.dev/bffs/) | Live delivery tracking (frontend) | 08: live tracking screen over WebSocket (reconnect with backoff, stale data, optimistic updates), done first; 07: NestJS BFF with timeouts, retry and a circuit breaker, moves to week 5 if late | todo |
+| 9 | [Backend for frontend](https://fidelissauro.dev/bffs/) | Live delivery tracking (frontend) | 08: live tracking screen over WebSocket (reconnect with backoff, stale data, optimistic updates), done first; 07: NestJS BFF with timeouts, retry, a circuit breaker and OpenTelemetry tracing (Jaeger), moves to week 5 if late | todo |
 | 16 | [Sharding](https://fidelissauro.dev/sharding/) | | | todo |
 | 17 | [Replication](https://fidelissauro.dev/replicacao/) | | | todo |
 | 14 | [Performance, capacity and scalability](https://fidelissauro.dev/performance-capacidade-escalabilidade/) | Notification system for millions of users | | todo |
@@ -72,6 +72,7 @@ If a week runs tight, theory comes first. NestJS labs can fall back to plain Fas
 | Mock interview 3: high-level design with pushback | todo |
 | Voting system, 45-min version (if time allows) | todo |
 | Email sending API, 45-min version (if time allows) | todo |
+| Lesson 28, [observability](https://fidelissauro.dev/observabilidade/) (metrics, logs, tracing, SLOs), brought forward from phase 2 | todo |
 | Catch-up on anything left from weeks 1–4 | todo |
 | Summary of what I learned in phase 1 | todo |
 
@@ -83,11 +84,10 @@ Mock interviews, one per format:
 
 ### Phase 2 (from mid-December): one lesson per week, applied to my projects
 
-Observability goes first, because it is the topic outside phase 1 that job posts ask for most.
+Lesson 28 (observability) moved to week 5, because job posts ask for it most; phase 2 applies it to my projects.
 
 | # | Topic | Status |
 | --- | --- | --- |
-| 28 | [Observability](https://fidelissauro.dev/observabilidade/) | todo |
 | 10 | [Service mesh](https://fidelissauro.dev/service-mesh/) | todo |
 | 15 | [The scale cube](https://fidelissauro.dev/cubo-escalabilidade/) | todo |
 | 22 | [Deployment strategies](https://fidelissauro.dev/deployment-strategies/) | todo |

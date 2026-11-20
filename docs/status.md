@@ -60,7 +60,7 @@ Rescheduled on Nov 19, no content dropped. On Nov 20, two short topics outside t
 | Day | Content |
 | --- | --- |
 | Mon Nov 23 | Lesson 21; lab 03 part 1 (payments with a ledger: idempotent consumer, retry, backoff, DLQ) |
-| Tue Nov 24 | Lab 03 part 2 (`Idempotency-Key` on payments, client with retry, backoff and jitter); AWS and serverless in concept, 1 h; email sending API case, 20-min guided version, ending with "and if it were serverless?" |
+| Tue Nov 24 | Lab 03 part 2 (`Idempotency-Key` on payments, a signed webhook sender with retry, backoff and jitter); AWS and serverless in concept, 1 h; email sending API case, 20-min guided version, ending with "and if it were serverless?" |
 | Wed Nov 25 | Lab 04 (event ingestion, parts 1 and 2); item view tracking case (1M, then 1B), with the serverless question at both scales |
 | Thu Nov 26 | Lesson 6 (monoliths and microservices) and optimistic vs pessimistic locks; lab 06, break it |
 | Fri Nov 27 | Distributed locks; lab 06, fix it (three strategies compared, fencing token) |
@@ -69,10 +69,11 @@ Rescheduled on Nov 19, no content dropped. On Nov 20, two short topics outside t
 | Wed Dec 2 | Lesson 18 (CQRS); food delivery case, with matching a courier by distance (geospatial index) as a question (checkout saga and distributed inventory if time allows) |
 | Thu Dec 3 | Lessons 7, 8, 9; auth, 1 h (OAuth2 and OIDC, sessions vs JWT, RBAC); lab 09 (rate limiting), kept small |
 | Fri Dec 4 | Lessons 16, 17 |
+| Sat Dec 5 | Catch-up; lab 09 part 2 (rules engine, reasons per block, false positives), or Mon Dec 14 |
 | Mon Dec 7 | Lessons 14, 23; voting system case, 20-min guided version |
 | Tue Dec 8 | Lab 08 and live tracking case; start lab 07 |
-| Wed Dec 9 | Finish lab 07; notification system case |
-| Thu Dec 10 – Wed Dec 16 | Old week 5, same order: mock 1, mock 2, catch-up with the 45-min cases, mock 3 and the phase 1 summary. The catch-up days also take the lab 01 refactor and the link shortener comparison with a reference |
+| Wed Dec 9 | Finish lab 07, with OpenTelemetry tracing (Jaeger); notification system case |
+| Thu Dec 10 – Wed Dec 16 | Old week 5, same order: mock 1, mock 2, catch-up with the 45-min cases, mock 3 and the phase 1 summary. The catch-up days also take the lab 01 refactor and the link shortener comparison with a reference. Tue Dec 15 starts with lesson 28 (observability), brought forward from phase 2 |
 
 Original plan, kept for reference:
 
@@ -87,7 +88,7 @@ Original plan, kept for reference:
 
 ## Phase 2 (from mid-December)
 
-About one lesson per week (28 first, then 10, 15, 22, 24–27), applied to my own projects. See the README.
+About one lesson per week (10, 15, 22, 24–27), applied to my own projects, plus observability (lesson 28, studied on Dec 15) applied to them. See the README.
 
 Optional, one day, only if phase 1 is done:
 
