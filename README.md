@@ -6,9 +6,9 @@ System design labs: runnable experiments and interview-style case designs, follo
 - **Cases**: timed designs (45 minutes) for problems like a link shortener, a checkout saga or a notification system, then a review against a reference and a list of what I got wrong.
 - **Notes**: one per lesson, in my own words.
 
-The lessons come from the free material of the [Descomplicando o System Design](https://github.com/bcarvalho89/linuxtips-curso-descomplicando-o-system-design#materiais-de-aula) course (slides and articles by Matheus Fidelis). Phase 1 groups them by theme, so notes keep the course lesson number and can skip numbers. Two short topics outside the syllabus, AWS and serverless in concept and auth, were added on Nov 20 because job posts ask for them; they show as "–" in the tables.
+The lessons come from the free material of the [Descomplicando o System Design](https://github.com/bcarvalho89/linuxtips-curso-descomplicando-o-system-design#materiais-de-aula) course (slides and articles by Matheus Fidelis). Phase 1 groups them by theme, so notes keep the course lesson number and can skip numbers. Short topics outside the syllabus, added because job posts ask for them (AWS and serverless in concept and auth on Nov 20, tRPC on Nov 22), show as "–" in the tables.
 
-- **Phase 1** (Nov 9 – Dec 16): 5 blocks of about a week. Blocks 1–4 cover 20 lessons; block 5 is for mock interviews and catch-up. Moved 3 working days later on Nov 19, without dropping content.
+- **Phase 1** (Nov 9 – Dec 21): 5 blocks of about a week. Blocks 1–4 cover 20 lessons; block 5 is for mock interviews and catch-up. Moved 3 working days later on Nov 19 and 3 more on Nov 23, without dropping content.
 - **Phase 2** (from mid-December into January): about one lesson per week, applied to my own projects, starting with [FaroLar](https://github.com/bcarvalho89/farolar).
 
 ## Progress
@@ -25,17 +25,18 @@ Status: `todo`, `doing`, `done`. The number is the lesson number in the course o
 | 4 | [Databases and indexing](https://fidelissauro.dev/databases/) ([note](notes/04-databases-and-indexing.md)) | | 01: indexes with `pg` (slow query, then the index) | done |
 | 5 | [Caching](https://fidelissauro.dev/caching/) ([note](notes/05-caching.md)) | | 01: cache-aside with `ioredis` | done |
 
-### Week 2 (Nov 16–25): concurrency, communication and idempotency
+### Week 2 (Nov 16–30): concurrency, communication and idempotency
 
 | # | Topic | Case | Lab | Status |
 | --- | --- | --- | --- | --- |
 | 11 | [Concurrency and parallelism](https://fidelissauro.dev/concorrencia-paralelismo/) | | 02: Node internals (event loop, blocking, `worker_threads`, `cluster`, measured with `autocannon`) | done |
 | 12 | [Synchronous communication](https://fidelissauro.dev/padroes-de-comunicacao-sincronos/) | Email sending API, 20-min guided version: a control plane that accepts and enqueues, a data plane that sends, per-message status, signed webhooks (HMAC) with retries to a customer endpoint that is down | | doing |
+| – | tRPC (outside the syllabus): end-to-end types without code generation, next to REST, GraphQL and gRPC, and when not to use it | | Small lab: Fastify adapter and a typed client; change a field on the server and watch the client fail to compile | todo |
 | 13 | [Asynchronous communication](https://fidelissauro.dev/mensageria-eventos-streaming/) | Item view tracking: 1M events/month, then 1B | 04: event ingestion pipeline in Fastify (HTTP → queue → batched writes → pre-aggregated read table, kept apart from ingestion) | doing |
 | 21 | [Resilience and idempotency](https://fidelissauro.dev/resiliencia/) | | 03: payments with a ledger. Idempotent consumer with BullMQ (retry, backoff, DLQ), plus an `Idempotency-Key` header on the API, and a webhook sender that signs each event with HMAC and retries with exponential backoff and jitter against a receiver that is down | todo |
 | – | AWS and serverless, in concept (outside the syllabus): what I studied mapped to SQS, SNS, Lambda, API Gateway and S3; cold starts, limits, database connections, cost at volume | Both cases above get an "and if it were serverless?" section | | todo |
 
-### Week 3 (Nov 26 – Dec 2): services and distributed transactions
+### Week 3 (Dec 1–7): services and distributed transactions
 
 | # | Topic | Case | Lab | Status |
 | --- | --- | --- | --- | --- |
@@ -46,7 +47,7 @@ Status: `todo`, `doing`, `done`. The number is the lesson number in the course o
 | – | Locking: optimistic vs pessimistic | Distributed inventory; matching a courier by distance (geospatial index), as a question in the food delivery case | 06: courier assignment, so two couriers never take the same order (Drizzle for schema and migrations, lock queries written explicitly) | todo |
 | – | Distributed locks: `SET NX` with TTL, safe release, fencing tokens, Redlock, and when not to use one | | 06: a Redis lock compared with both database strategies, reproducing a lock that expires while its holder is paused | todo |
 
-### Week 4 (Dec 3–9): scale and the edges
+### Week 4 (Dec 8–14): scale and the edges
 
 Lessons are grouped in blocks: 7–9 and the rate limiting lab on day 1, 16–17 on day 2, 14 and 23 on day 3, labs and the notification case on days 4–5.
 
@@ -63,7 +64,7 @@ Lessons are grouped in blocks: 7–9 and the rate limiting lab on day 1, 16–17
 
 If a week runs tight, theory comes first. NestJS labs can fall back to plain Fastify.
 
-### Week 5 (Dec 10–16): mock interviews and catch-up
+### Week 5 (Dec 15–21): mock interviews and catch-up
 
 | Item | Status |
 | --- | --- |
