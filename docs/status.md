@@ -30,9 +30,11 @@ Last updated: 2026-11-23
 
 - Lesson 13 done on Nov 19: blocks 4–6. Retries in an in-memory queue: immediate retry to the head tried the broken message 4,489 times in 5 s and the message behind it never ran; with 4 tries and 100/200/400 ms backoff, it ran at 7 ms and the broken one reached the DLQ at 706 ms. Kafka (`apache/kafka:4.1.0`, `kafkajs`): 3 partitions and 5 consumers gave 3 working and 2 idle; stopping one paused every partition for about 7 s (eager rebalance); replay with a new group and with an offset reset. RabbitMQ topic exchange routing checked against 4 routing keys. MQTT and batch vs streaming without a lab. The [note](../notes/13-asynchronous-communication.md) is finished; the article was not read (its extra topics are in the note's open questions). 1 run each.
 
+- tRPC done on Nov 23 (outside the syllabus, reduced pace): [note](../notes/trpc.md) in 4 blocks and a [lab](../labs/trpc/README.md). Errors map to HTTP status (404, 400 from zod, 405 for a mutation over `GET`); with `NODE_ENV` unset, error responses carried a stack with local paths. Renaming `name` to `fullName` on the server: `tsc` flagged the tRPC client twice and the hand-typed REST client not at all; at runtime both printed `undefined`, and the tRPC create failed with 400 (1 run each). Five tests, each seen failing with its fix turned off.
+
 ## Next step
 
-1. Mon Nov 23: tRPC, theory and a small lab. Wed Nov 25: Node fundamentals (promises and `EventEmitter`), BullMQ first contact, and the lesson 13 article (complete the note from it).
+1. Wed Nov 25: Node fundamentals (promises and `EventEmitter`), BullMQ first contact, and the lesson 13 article (complete the note from it).
 2. Rescheduled plan below (moved 3 working days on Nov 19 and 3 more on Nov 23, no content dropped).
 3. Link shortener: the draw.io diagram is done; compare the design with a reference solution in the Dec 17–18 catch-up. The timed 45-minute version is in the same block.
 4. Lab 01: bring it in line with the new layout in `labs/README.md` (routes and clients as Fastify plugins, a `tsconfig.json` and `tsc --noEmit`). Goes to the Dec 17–18 catch-up.
