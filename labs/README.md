@@ -48,6 +48,8 @@ Only numbers that came out of an actual run. Next to each number, write:
 | 07-bff-resilience | How does a BFF keep responding when one downstream service is slow or down, and how do I follow one request across services? | NestJS, timeouts, retry, circuit breaker, OpenTelemetry tracing with Jaeger | 4 (or 5) |
 | 08-live-tracking-ui | How should a live tracking screen handle a dropped WebSocket: reconnect with backoff, show stale data honestly, and apply optimistic updates? | WebSocket server and React client | 4 |
 | 09-rate-limiting | How do I limit requests per API key, and how do token bucket and sliding window behave under the same load? Return 429 with `Retry-After`. Part 2: a rules engine where each block records which rule fired and why, and false positives are measured on labeled traffic. | Fastify, Redis | 4 |
+| 07-bff-resilience, part 2 | What does a service report when it degrades, and when should it page someone? | Prometheus, Grafana, pino logs with the trace id, an SLO and an error budget alert | 5 |
+| 11-deployment-strategies | How do rolling, blue/green and canary deploys behave when the new version is broken, and how does a migration stay compatible with both versions at once? | Docker Compose, a reverse proxy, health checks, expand/contract migrations | 5 |
 | trpc (outside the syllabus) | What does tRPC check, and when? A field renamed on the server, seen from a typed tRPC client and from a hand-typed REST client. | tRPC with the Fastify adapter, zod | 2 |
 
 If a week runs tight, theory comes first, and a NestJS lab can be done in plain Fastify instead. Lab 06 can use plain `pg` instead of Drizzle.

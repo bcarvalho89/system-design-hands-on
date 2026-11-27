@@ -8,8 +8,8 @@ System design labs: runnable experiments and interview-style case designs, follo
 
 The lessons come from the free material of the [Descomplicando o System Design](https://github.com/bcarvalho89/linuxtips-curso-descomplicando-o-system-design#materiais-de-aula) course (slides and articles by Matheus Fidelis). Phase 1 groups them by theme, so notes keep the course lesson number and can skip numbers. Short topics outside the syllabus, added because job posts ask for them (AWS and serverless in concept and auth on Nov 20, tRPC on Nov 22), show as "–" in the tables.
 
-- **Phase 1** (Nov 9 – Dec 28): 5 blocks of about a week. Blocks 1–4 cover 20 lessons; block 5 is for mock interviews and catch-up. Moved 3 working days later on Nov 19, 3 more on Nov 23 and 3 more on Nov 25, without dropping content.
-- **Phase 2** (from mid-December into January): about one lesson per week, applied to my own projects, starting with [FaroLar](https://github.com/bcarvalho89/farolar).
+- **Phase 1** (Nov 9 – Dec 30): 5 blocks of about a week. Blocks 1–4 cover 20 lessons; block 5 is for mock interviews, catch-up, and lessons 28 and 22, brought forward from phase 2 with a lab each. Moved 3 working days later on Nov 19, 3 more on Nov 23 and 3 more on Nov 25, without dropping content.
+- **Phase 2** (Feb 22 – Mar 1, 2027): the other 6 lessons in one block of 5 to 6 working days, as labs and cases in this repo.
 
 ## Progress
 
@@ -64,7 +64,7 @@ Lessons are grouped in blocks: 7–9 and the rate limiting lab on day 1, 16–17
 
 If a week runs tight, theory comes first. NestJS labs can fall back to plain Fastify.
 
-### Week 5 (Dec 18–28): mock interviews and catch-up
+### Week 5 (Dec 18–30): mock interviews, catch-up, observability and deployment
 
 | Item | Status |
 | --- | --- |
@@ -74,6 +74,9 @@ If a week runs tight, theory comes first. NestJS labs can fall back to plain Fas
 | Voting system, 45-min version (if time allows) | todo |
 | Email sending API, 45-min version (if time allows) | todo |
 | Lesson 28, [observability](https://fidelissauro.dev/observabilidade/) (metrics, logs, tracing, SLOs), brought forward from phase 2 | todo |
+| Lesson 22, [deployment strategies](https://fidelissauro.dev/deployment-strategies/) (rolling, blue/green, canary), brought forward from phase 2 | todo |
+| Lab 07 part 2, observability: Prometheus and Grafana metrics, logs carrying the trace id, an SLO and an error budget alert | todo |
+| Lab 11, deployment strategies in Compose behind a proxy: rolling, blue/green and canary, health checks, rollback, expand/contract migrations | todo |
 | Catch-up on anything left from weeks 1–4 | todo |
 | Summary of what I learned in phase 1 | todo |
 
@@ -83,15 +86,14 @@ Mock interviews, one per format:
 2. Frontend design and architecture, 60 min, in English, no AI: real-time UI, API contracts, BFF.
 3. High-level design with pushback, 60 min, in Portuguese: the interviewer pushes failures against the design (messaging, locks, idempotency, concurrency).
 
-### Phase 2 (from mid-December): one lesson per week, applied to my projects
+### Phase 2 (Feb 22 – Mar 1, 2027): the remaining lessons, as labs and cases in this repo
 
-Lesson 28 (observability) moved to week 5, because job posts ask for it most; phase 2 applies it to my projects.
+Lessons 28 (observability) and 22 (deployment strategies) moved to week 5, because job posts ask for them, and each got a lab there.
 
 | # | Topic | Status |
 | --- | --- | --- |
 | 10 | [Service mesh](https://fidelissauro.dev/service-mesh/) | todo |
 | 15 | [The scale cube](https://fidelissauro.dev/cubo-escalabilidade/) | todo |
-| 22 | [Deployment strategies](https://fidelissauro.dev/deployment-strategies/) | todo |
 | 24 | [Load and stress testing](https://fidelissauro.dev/load-testing/) | todo |
 | 25 | [Bulkhead](https://fidelissauro.dev/bulkheads/) | todo |
 | 26 | [Cell-based architecture](https://fidelissauro.dev/cell-based/) | todo |

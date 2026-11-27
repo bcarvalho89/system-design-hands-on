@@ -1,11 +1,11 @@
 # Status
 
-Last updated: 2026-11-25
+Last updated: 2026-11-27
 
 ## Done
 
 - Repo created with layout, README, working method (`CLAUDE.md`) and templates. First commit on 2026-11-06.
-- Plan set: phase 1 (Nov 9 – Dec 11, moved to Dec 16 on Nov 19, to Dec 21 on Nov 23 and to Dec 28 on Nov 25) follows the course lesson order in weeks 1–4, then week 5 for mock interviews and catch-up; phase 2 (from mid-December) covers the remaining lessons, one per week. See the README.
+- Plan set: phase 1 (Nov 9 – Dec 11, moved to Dec 16 on Nov 19, to Dec 21 on Nov 23 and to Dec 28 on Nov 25 and to Dec 30 on Nov 27) follows the course lesson order in weeks 1–4, then week 5 for mock interviews, catch-up, and lessons 28 and 22 with a lab each; phase 2 (Feb 22 – Mar 1, 2027) covers the remaining lessons in one block. See the README.
 - Lessons 1 and 2 done on Nov 9: [network protocols](../notes/01-network-protocols.md) and [storage and I/O](../notes/02-storage-and-io.md).
 - Lab 01 started: [Docker Compose](../labs/01-index-and-cache/docker-compose.yml) with Postgres and Redis, a Fastify `GET /hello` route, the API in a container, and `POST /links` with schema validation.
 - Lesson 3 done on Nov 10: [CAP, ACID, BASE, PACELC](../notes/03-cap-acid-base-pacelc.md), with ACID shown in Postgres and the CAP and PACELC choices shown with a Redis replica.
@@ -57,7 +57,7 @@ No mock interview in week 1. Adjust as needed, and write the real dates here as 
 
 ## Later weeks (summary)
 
-Rescheduled on Nov 19, no content dropped. On Nov 20, two short topics outside the syllabus were added because job posts ask for them (AWS and serverless in concept, and auth), lab 03 got a payments-with-ledger scenario, and the food delivery case got a geospatial question. On Nov 23, after a few days off, everything moved 3 working days, and on Nov 25 another 3 for more days off. Phase 1 now ends on Mon Dec 28; Dec 24 and 25 are holidays. Weekends are not counted on for catch-up any more.
+Rescheduled on Nov 19, no content dropped. On Nov 20, two short topics outside the syllabus were added because job posts ask for them (AWS and serverless in concept, and auth), lab 03 got a payments-with-ledger scenario, and the food delivery case got a geospatial question. On Nov 23, after a few days off, everything moved 3 working days, and on Nov 25 another 3 for more days off. On Nov 27, lessons 28 and 22 got a lab each on Dec 29 and 30, so phase 1 ends on Wed Dec 30; Dec 24 and 25 are holidays. Weekends are not counted on for catch-up any more.
 
 | Day | Content |
 | --- | --- |
@@ -78,12 +78,14 @@ Rescheduled on Nov 19, no content dropped. On Nov 20, two short topics outside t
 | Tue Dec 15 | Lessons 14, 23; voting system case, 20-min guided version |
 | Wed Dec 16 | Lab 08 and live tracking case; start lab 07 |
 | Thu Dec 17 | Finish lab 07, with OpenTelemetry tracing (Jaeger); notification system case |
-| Fri Dec 18 | Mock 1 |
+| Fri Dec 18 | Mock 1; lesson 22 (deployment strategies), theory, brought forward from phase 2 |
 | Mon Dec 21 | Architecture write-up of a system I built (kept private) |
 | Tue Dec 22 | Mock 2; catch-up: timed link shortener and comparison with a reference, lab 01 refactor |
 | Wed Dec 23 | Lesson 28 (observability), brought forward from phase 2; catch-up: voting system and email API in 45 min, lab 09 part 2 (rules engine, reasons per block, false positives) |
 | Thu Dec 24 – Fri Dec 25 | Holidays |
-| Mon Dec 28 | Mock 3 and the phase 1 summary |
+| Mon Dec 28 | Mock 3; the phase 1 summary and what is left for phase 2 |
+| Tue Dec 29 | Lab 07 part 2, observability: Prometheus and Grafana metrics, logs carrying the trace id, an SLO and an error budget alert |
+| Wed Dec 30 | Lab 11, deployment strategies in Compose behind a proxy: rolling, blue/green, canary, health checks, rollback, expand/contract migrations. Phase 1 ends |
 
 Original plan, kept for reference:
 
@@ -96,11 +98,11 @@ Original plan, kept for reference:
   - Days 4–5: lab 08 (live tracking over WebSocket) first and kept short, then lab 07 (NestJS BFF with timeouts, retry, circuit breaker), and the notification system case. If lab 07 runs late, it moves to week 5.
 - Week 5 (Dec 7–11): three mock interviews, one per format in the README; the voting system and the email sending API in their 45-minute versions if time allows; catch-up on anything left; a summary of what phase 1 taught me, added to the README.
 
-## Phase 2 (from mid-December)
+## Phase 2 (Feb 22 – Mar 1, 2027)
 
-About one lesson per week (10, 15, 22, 24–27), applied to my own projects, plus observability (lesson 28, studied on Dec 23) applied to them. See the README.
+One block of 5 to 6 working days: lessons 10, 15, 24, 25, 26 and 27, as labs and cases in this repo. See the README.
 
-Optional, one day, only if phase 1 is done:
+Optional, one day, in the same block:
 
 - [ ] Lab 10, credential vault: store secrets that must be read back (unlike login passwords, which are hashed). Envelope encryption with a key encryption key (KEK) and one data encryption key (DEK) per secret, AES-256-GCM, KEK rotation without re-encrypting every secret, and an append-only audit log of who revealed what. Fake data only.
 
