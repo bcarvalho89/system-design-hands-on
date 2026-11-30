@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-11-27
+Last updated: 2026-11-30
 
 ## Done
 
@@ -32,9 +32,11 @@ Last updated: 2026-11-27
 
 - tRPC done on Nov 23 (outside the syllabus, reduced pace): [note](../notes/trpc.md) in 4 blocks and a [lab](../labs/trpc/README.md). Errors map to HTTP status (404, 400 from zod, 405 for a mutation over `GET`); with `NODE_ENV` unset, error responses carried a stack with local paths. Renaming `name` to `fullName` on the server: `tsc` flagged the tRPC client twice and the hand-typed REST client not at all; at runtime both printed `undefined`, and the tRPC create failed with 400 (1 run each). Five tests, each seen failing with its fix turned off.
 
+- Node fundamentals done on Nov 30, after a week off for the arm: [note](../notes/node-promises-and-events.md) in 4 blocks (promise states and the microtask queue, `async`/`await` errors, `Promise.all` vs `allSettled` vs `race` vs `any`, `EventEmitter`). Measured with small scripts (1 run each): `setTimeout(0)` ran after a `.then`; a call without `await` skipped its `catch` and killed the process with an unhandled rejection; three sleeps of 300/200/100 ms took 601 ms in sequence and 300 ms with `Promise.all`, which rejected at 105 ms while the other calls kept running. First BullMQ contact (6.7.10, with `ioredis` 6.1.0 now a separate install): 3 jobs with no worker stayed waiting; `concurrency: 3` ran 6 jobs of 500 ms in about 1 s. "In my words" for blocks 1, 3 and 4 was written by Claude at my request, from my answers. The lesson 13 article was read too, with nothing to add to the note.
+
 ## Next step
 
-1. Mon Nov 30: Node fundamentals (promises and `EventEmitter`), BullMQ first contact, and the lesson 13 article (complete the note from it).
+1. Tue Dec 1: lesson 21; lab 03 part 1 (payments with a ledger: idempotent consumer, retry, backoff, DLQ), starting from the BullMQ setup of Nov 30.
 2. Rescheduled plan below (moved 3 working days on Nov 19, 3 more on Nov 23 and 3 more on Nov 25, no content dropped).
 3. Link shortener: the draw.io diagram is done; compare the design with a reference solution in the Dec 22–23 catch-up. The timed 45-minute version is in the same block.
 4. Lab 01: bring it in line with the new layout in `labs/README.md` (routes and clients as Fastify plugins, a `tsconfig.json` and `tsc --noEmit`). Goes to the Dec 22–23 catch-up.

@@ -194,7 +194,7 @@ Answer out loud, then write short answers here.
 
 ## Open questions
 
-- The article also covers FIFO and LIFO, the document, command and event message types, event-driven architecture, and Kafka replication (replication factor, partition leader, producer `acks`). Not covered in the lesson blocks; read when there is time.
+- The article also covers FIFO and LIFO, the document, command and event message types, event-driven architecture, and Kafka replication (replication factor, partition leader, producer `acks`). Not covered in the lesson blocks; the article was read on Nov 30, with nothing added here.
 - How do BullMQ retries, backoff and failed jobs map to the retry and DLQ ideas here? (Lab 03.)
 - How long does a rebalance take with the cooperative protocol, measured on the same setup?
 - Where does the idempotency key live when the consumer's effect is a write to Postgres versus a call to an external provider? (Lab 03.)
