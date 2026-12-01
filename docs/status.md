@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-11-30
+Last updated: 2026-12-01
 
 ## Done
 
@@ -34,9 +34,11 @@ Last updated: 2026-11-30
 
 - Node fundamentals done on Nov 30, after a week off for the arm: [note](../notes/node-promises-and-events.md) in 4 blocks (promise states and the microtask queue, `async`/`await` errors, `Promise.all` vs `allSettled` vs `race` vs `any`, `EventEmitter`). Measured with small scripts (1 run each): `setTimeout(0)` ran after a `.then`; a call without `await` skipped its `catch` and killed the process with an unhandled rejection; three sleeps of 300/200/100 ms took 601 ms in sequence and 300 ms with `Promise.all`, which rejected at 105 ms while the other calls kept running. First BullMQ contact (6.7.10, with `ioredis` 6.1.0 now a separate install): 3 jobs with no worker stayed waiting; `concurrency: 3` ran 6 jobs of 500 ms in about 1 s. "In my words" for blocks 1, 3 and 4 was written by Claude at my request, from my answers. The lesson 13 article was read too, with nothing to add to the note.
 
+- Lesson 21 started on Dec 1: [resilience and idempotency](../notes/21-resilience-and-idempotency.md), blocks 1–3 (availability metrics and blast radius; retries, backoff and jitter; idempotency keys). Simulated in-process with small Node scripts (1 run each). 1,000 clients against a server down for 300 ms that takes 200 requests per 100 ms, 6 tries: without jitter they came back in waves at the backoff instants and 800 succeeded; with full jitter 997 did, but the first 100 ms saw 2,165 requests while the server was still down. A 600 ms charge with a 500 ms client timeout: 4 charges with no key, 2 with a naive check-then-save key, 1 when the key is reserved as `in-progress` first. "In my words" for blocks 1–3 is written and translated. Lab 03 part 1 not started.
+
 ## Next step
 
-1. Tue Dec 1: lesson 21; lab 03 part 1 (payments with a ledger: idempotent consumer, retry, backoff, DLQ), starting from the BullMQ setup of Nov 30.
+1. Wed Dec 2, starting early: lesson 21 blocks 4–6 (circuit breaker; fallback, graceful degradation and backpressure; data layer) and the article, then lab 03 part 1 (payments with a ledger: idempotent consumer, retry, backoff, DLQ, starting from the BullMQ setup of Nov 30), then AWS and serverless and the email API case as planned. Lab 03 part 2, which needs part 1, goes to an evening block. Nothing else moves.
 2. Rescheduled plan below (moved 3 working days on Nov 19, 3 more on Nov 23 and 3 more on Nov 25, no content dropped).
 3. Link shortener: the draw.io diagram is done; compare the design with a reference solution in the Dec 22–23 catch-up. The timed 45-minute version is in the same block.
 4. Lab 01: bring it in line with the new layout in `labs/README.md` (routes and clients as Fastify plugins, a `tsconfig.json` and `tsc --noEmit`). Goes to the Dec 22–23 catch-up.
@@ -67,8 +69,8 @@ Rescheduled on Nov 19, no content dropped. On Nov 20, two short topics outside t
 | Tue Nov 24 | No system design study (other work) |
 | Wed Nov 25 – Fri Nov 27 | Days off |
 | Mon Nov 30 | Node fundamentals (promises, `EventEmitter`); BullMQ first contact; lesson 13 article |
-| Tue Dec 1 | Lesson 21; lab 03 part 1 (payments with a ledger: idempotent consumer, retry, backoff, DLQ) |
-| Wed Dec 2 | Lab 03 part 2 (`Idempotency-Key` on payments, a signed webhook sender with retry, backoff and jitter); AWS and serverless in concept, 1 h; email sending API case, 20-min guided version, ending with "and if it were serverless?" |
+| Tue Dec 1 | Lesson 21, blocks 1–3; the rest and lab 03 part 1 (payments with a ledger: idempotent consumer, retry, backoff, DLQ) moved to Dec 2 |
+| Wed Dec 2 | Lesson 21 blocks 4–6 and the article; lab 03 part 1; in the evening, lab 03 part 2 (`Idempotency-Key` on payments, a signed webhook sender with retry, backoff and jitter); AWS and serverless in concept, 1 h; email sending API case, 20-min guided version, ending with "and if it were serverless?" |
 | Thu Dec 3 | Lab 04 (event ingestion, parts 1 and 2); item view tracking case (1M, then 1B), with the serverless question at both scales |
 | Fri Dec 4 | Lesson 6 (monoliths and microservices) and optimistic vs pessimistic locks; lab 06, break it |
 | Mon Dec 7 | Distributed locks; lab 06, fix it (three strategies compared, fencing token) |
