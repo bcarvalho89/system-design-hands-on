@@ -37,13 +37,13 @@ Last updated: 2026-12-02
 - Lesson 21 started on Dec 1: [resilience and idempotency](../notes/21-resilience-and-idempotency.md), blocks 1–3 (availability metrics and blast radius; retries, backoff and jitter; idempotency keys). Simulated in-process with small Node scripts (1 run each). 1,000 clients against a server down for 300 ms that takes 200 requests per 100 ms, 6 tries: without jitter they came back in waves at the backoff instants and 800 succeeded; with full jitter 997 did, but the first 100 ms saw 2,165 requests while the server was still down. A 600 ms charge with a 500 ms client timeout: 4 charges with no key, 2 with a naive check-then-save key, 1 when the key is reserved as `in-progress` first. "In my words" for blocks 1–3 is written and translated. Lab 03 part 1 not started.
 
 - Lesson 21 finished on Dec 2: blocks 4–6 (circuit breaker; fallback, graceful degradation and backpressure; data layer). The [note](../notes/21-resilience-and-idempotency.md) is finished. The article was not read in full; its extra topics are in the note's open questions.
-- Lab 03 part 1, code done on Dec 2: ledger in double entry, a naive worker that charged twice after a crash, `processed_messages` in the same transaction, retries with exponential backoff and jitter, a poison message with `UnrecoverableError`, and a DLQ. With the gateway failing 3 times, the payment was recorded on the 4th attempt after 5.6 s; failing on every attempt, it reached the DLQ after the 5th, 9.6 s (1 run each). Tests and README not started. To include: the boundary of 4 failures (recorded) and 5 (DLQ), and the known limit that a worker dying between the final failure and the DLQ add leaves the message only in the `failed` set.
+- Lab 03 part 1 done on Dec 2: ledger in double entry, a naive worker that charged twice after a crash, `processed_messages` in the same transaction, retries with exponential backoff and jitter, a poison message with `UnrecoverableError`, and a DLQ. With the gateway failing 3 times, the payment was recorded on the 4th attempt after 5.6 s; failing on every attempt, it reached the DLQ after the 5th, 9.6 s (1 run each). Same evening: 5 tests, each seen failing with the code it covers changed, and a [README](../labs/03-idempotent-consumer/README.md) with the measured numbers and the known limits. Part 1 is done.
 - AWS and serverless done on Dec 2, in concept: [note](../notes/aws-and-serverless.md). Nothing was run on AWS.
 - Email sending API case, 20-minute guided version, done on Dec 2: estimates, outbox, status per message, signed webhooks, a cap per customer, and the serverless question. No `design.md` yet; it gets written in the 45-minute version.
 
 ## Next step
 
-1. Thu Dec 3, first thing: lab 03 part 1 tests and README, then lab 03 part 2 (both moved from Dec 2), then lab 04 and the item view tracking case as planned, extending the day. Nothing else moves.
+1. Thu Dec 3, first thing: lab 03 part 2 (moved from Dec 2), then lab 04 and the item view tracking case as planned, extending the day. Nothing else moves.
 2. Rescheduled plan below (moved 3 working days on Nov 19, 3 more on Nov 23 and 3 more on Nov 25, no content dropped).
 3. Link shortener: the draw.io diagram is done; compare the design with a reference solution in the Dec 22–23 catch-up. The timed 45-minute version is in the same block.
 4. Lab 01: bring it in line with the new layout in `labs/README.md` (routes and clients as Fastify plugins, a `tsconfig.json` and `tsc --noEmit`). Goes to the Dec 22–23 catch-up.
@@ -75,8 +75,8 @@ Rescheduled on Nov 19, no content dropped. On Nov 20, two short topics outside t
 | Wed Nov 25 – Fri Nov 27 | Days off |
 | Mon Nov 30 | Node fundamentals (promises, `EventEmitter`); BullMQ first contact; lesson 13 article |
 | Tue Dec 1 | Lesson 21, blocks 1–3; the rest and lab 03 part 1 (payments with a ledger: idempotent consumer, retry, backoff, DLQ) moved to Dec 2 |
-| Wed Dec 2 | Lesson 21 blocks 4–6; lab 03 part 1 code; AWS and serverless in concept; email sending API case, 20-min guided version, with "and if it were serverless?". Lab 03 part 1 tests and README, and part 2, moved to Dec 3 |
-| Thu Dec 3 | Lab 03 part 1 tests and README; lab 03 part 2 (`Idempotency-Key` on payments, a signed webhook sender with retry, backoff and jitter); lab 04 (event ingestion, parts 1 and 2); item view tracking case (1M, then 1B), with the serverless question at both scales |
+| Wed Dec 2 | Lesson 21 blocks 4–6; lab 03 part 1; AWS and serverless in concept; email sending API case, 20-min guided version, with "and if it were serverless?". Lab 03 part 2 moved to Dec 3 |
+| Thu Dec 3 | Lab 03 part 2 (`Idempotency-Key` on payments, a signed webhook sender with retry, backoff and jitter); lab 04 (event ingestion, parts 1 and 2); item view tracking case (1M, then 1B), with the serverless question at both scales |
 | Fri Dec 4 | Lesson 6 (monoliths and microservices) and optimistic vs pessimistic locks; lab 06, break it |
 | Mon Dec 7 | Distributed locks; lab 06, fix it (three strategies compared, fencing token) |
 | Tue Dec 8 | Lesson 19 (saga); lab 05, orchestration in NestJS |
