@@ -2,6 +2,7 @@ import { Redis } from 'ioredis';
 import { config } from './config.ts';
 
 export const PAYMENTS_QUEUE = 'payments';
+export const PAYMENTS_DLQ = 'payments-dlq';
 
 export type PaymentCaptured = {
   messageId: string;

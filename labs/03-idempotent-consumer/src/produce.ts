@@ -12,9 +12,16 @@ for (let i = 0; i < count; i++) {
     paymentId: `pay_${randomUUID().slice(0, 8)}`,
     customerAccount: 'customer:ana',
     merchantAccount: 'merchant:bookstore',
-    amountCents: 10_000,
+    amountCents: Number(process.env.AMOUNT_CENTS ?? 10_000),
   };
-  const job = await queue.add('payment-captured', message);
+  const job = await queue.add('payment-captured', message, {
+    attempts: 5,
+    backoff: {
+      type: 'exponential',
+      delay: 1000,
+      jitter: 0.5
+    }
+  });
   console.log(`enqueued job ${job.id} for ${message.paymentId} (${message.amountCents} cents)`);
 }
 
