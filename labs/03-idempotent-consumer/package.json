@@ -1,0 +1,22 @@
+{
+  "name": "03-idempotent-consumer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "worker": "node --env-file=.env src/worker.ts",
+    "produce": "node --env-file=.env src/produce.ts",
+    "report": "node --env-file=.env src/report.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --env-file=.env --test test/"
+  },
+  "dependencies": {
+    "bullmq": "^6.7.10",
+    "ioredis": "^6.1.0",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/pg": "^8.23.1",
+    "typescript": "^7.0.2"
+  }
+}
