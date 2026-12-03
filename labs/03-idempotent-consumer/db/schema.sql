@@ -12,3 +12,9 @@ CREATE TABLE processed_messages (
   message_id text PRIMARY KEY,
   processed_at timestamptz NOT NULL DEFAULT now()
 );
+
+CREATE TABLE idempotency_keys (
+  key text PRIMARY KEY,
+  message jsonb NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
