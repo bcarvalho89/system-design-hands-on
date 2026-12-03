@@ -1,11 +1,11 @@
 # Status
 
-Last updated: 2026-12-02
+Last updated: 2026-12-03
 
 ## Done
 
 - Repo created with layout, README, working method (`CLAUDE.md`) and templates. First commit on 2026-11-06.
-- Plan set: phase 1 (Nov 9 – Dec 11, moved to Dec 16 on Nov 19, to Dec 21 on Nov 23 and to Dec 28 on Nov 25 and to Dec 30 on Nov 27) follows the course lesson order in weeks 1–4, then week 5 for mock interviews, catch-up, and lessons 28 and 22 with a lab each; phase 2 (Feb 22 – Mar 1, 2027) covers the remaining lessons in one block. See the README.
+- Plan set: phase 1 (Nov 9 – Dec 11, moved to Dec 16 on Nov 19, to Dec 21 on Nov 23 and to Dec 28 on Nov 25 and to Dec 30 on Nov 27 and to Dec 31 on Dec 3) follows the course lesson order in weeks 1–4, then week 5 for mock interviews, catch-up, and lessons 28 and 22 with a lab each; phase 2 (Feb 22 – Mar 1, 2027) covers the remaining lessons in one block. See the README.
 - Lessons 1 and 2 done on Nov 9: [network protocols](../notes/01-network-protocols.md) and [storage and I/O](../notes/02-storage-and-io.md).
 - Lab 01 started: [Docker Compose](../labs/01-index-and-cache/docker-compose.yml) with Postgres and Redis, a Fastify `GET /hello` route, the API in a container, and `POST /links` with schema validation.
 - Lesson 3 done on Nov 10: [CAP, ACID, BASE, PACELC](../notes/03-cap-acid-base-pacelc.md), with ACID shown in Postgres and the CAP and PACELC choices shown with a Redis replica.
@@ -40,13 +40,14 @@ Last updated: 2026-12-02
 - Lab 03 part 1 done on Dec 2: ledger in double entry, a naive worker that charged twice after a crash, `processed_messages` in the same transaction, retries with exponential backoff and jitter, a poison message with `UnrecoverableError`, and a DLQ. With the gateway failing 3 times, the payment was recorded on the 4th attempt after 5.6 s; failing on every attempt, it reached the DLQ after the 5th, 9.6 s (1 run each). Same evening: 5 tests, each seen failing with the code it covers changed, and a [README](../labs/03-idempotent-consumer/README.md) with the measured numbers and the known limits. Part 1 is done.
 - AWS and serverless done on Dec 2, in concept: [note](../notes/aws-and-serverless.md). Nothing was run on AWS.
 - Email sending API case, 20-minute guided version, done on Dec 2: estimates, outbox, status per message, signed webhooks, a cap per customer, and the serverless question. No `design.md` yet; it gets written in the 45-minute version.
+- Lab 03 part 2, code done on Dec 3, tests and README still to do. `POST /payments` without a key: a client retry charged the customer twice. With `Idempotency-Key` reserved by `INSERT ... ON CONFLICT DO NOTHING`, the retry got the same `paymentId`, one charge. A repeated key re-enqueues the stored message, so a key reserved without a job in the queue still gets paid; the same key with a different body gets 422. Webhooks signed with HMAC (timestamp in the signed text, event id for deduplication): sending inside the payment job lost the webhook silently; a separate `webhooks` queue retried 5 failures and delivered on the 6th attempt, 19.9 s after the first (1 run).
 
 ## Next step
 
-1. Thu Dec 3, first thing: lab 03 part 2 (moved from Dec 2), then lab 04 and the item view tracking case as planned, extending the day. Nothing else moves.
-2. Rescheduled plan below (moved 3 working days on Nov 19, 3 more on Nov 23 and 3 more on Nov 25, no content dropped).
-3. Link shortener: the draw.io diagram is done; compare the design with a reference solution in the Dec 22–23 catch-up. The timed 45-minute version is in the same block.
-4. Lab 01: bring it in line with the new layout in `labs/README.md` (routes and clients as Fastify plugins, a `tsconfig.json` and `tsc --noEmit`). Goes to the Dec 22–23 catch-up.
+1. Fri Dec 4: lab 03 part 2 tests and README with the measured numbers, then lab 04 (parts 1 and 2) and the item view tracking case, with the serverless question. These moved from Dec 3.
+2. Rescheduled plan below (moved 3 working days on Nov 19, 3 more on Nov 23, 3 more on Nov 25 and 1 on Dec 3, no content dropped).
+3. Link shortener: the draw.io diagram is done; compare the design with a reference solution in the Dec 23–28 catch-up. The timed 45-minute version is in the same block.
+4. Lab 01: bring it in line with the new layout in `labs/README.md` (routes and clients as Fastify plugins, a `tsconfig.json` and `tsc --noEmit`). Goes to the Dec 23–28 catch-up.
 
 ## Rhythm
 
@@ -66,7 +67,7 @@ No mock interview in week 1. Adjust as needed, and write the real dates here as 
 
 ## Later weeks (summary)
 
-Rescheduled on Nov 19, no content dropped. On Nov 20, two short topics outside the syllabus were added because job posts ask for them (AWS and serverless in concept, and auth), lab 03 got a payments-with-ledger scenario, and the food delivery case got a geospatial question. On Nov 23, after a few days off, everything moved 3 working days, and on Nov 25 another 3 for more days off. On Nov 27, lessons 28 and 22 got a lab each on Dec 29 and 30, so phase 1 ends on Wed Dec 30; Dec 24 and 25 are holidays. Weekends are not counted on for catch-up any more.
+Rescheduled on Nov 19, no content dropped. On Nov 20, two short topics outside the syllabus were added because job posts ask for them (AWS and serverless in concept, and auth), lab 03 got a payments-with-ledger scenario, and the food delivery case got a geospatial question. On Nov 23, after a few days off, everything moved 3 working days, and on Nov 25 another 3 for more days off. On Nov 27, lessons 28 and 22 got a lab each on Dec 29 and 30, so phase 1 ends on Wed Dec 30; Dec 24 and 25 are holidays. Weekends are not counted on for catch-up any more. On Dec 3 everything from Dec 4 moved 1 working day, so phase 1 ends on Thu Dec 31, with the phase 1 summary last. Labs are numbered by topic, not by the order they are done.
 
 | Day | Content |
 | --- | --- |
@@ -76,25 +77,26 @@ Rescheduled on Nov 19, no content dropped. On Nov 20, two short topics outside t
 | Mon Nov 30 | Node fundamentals (promises, `EventEmitter`); BullMQ first contact; lesson 13 article |
 | Tue Dec 1 | Lesson 21, blocks 1–3; the rest and lab 03 part 1 (payments with a ledger: idempotent consumer, retry, backoff, DLQ) moved to Dec 2 |
 | Wed Dec 2 | Lesson 21 blocks 4–6; lab 03 part 1; AWS and serverless in concept; email sending API case, 20-min guided version, with "and if it were serverless?". Lab 03 part 2 moved to Dec 3 |
-| Thu Dec 3 | Lab 03 part 2 (`Idempotency-Key` on payments, a signed webhook sender with retry, backoff and jitter); lab 04 (event ingestion, parts 1 and 2); item view tracking case (1M, then 1B), with the serverless question at both scales |
-| Fri Dec 4 | Lesson 6 (monoliths and microservices) and optimistic vs pessimistic locks; lab 06, break it |
-| Mon Dec 7 | Distributed locks; lab 06, fix it (three strategies compared, fencing token) |
-| Tue Dec 8 | Lesson 19 (saga); lab 05, orchestration in NestJS |
-| Wed Dec 9 | Lesson 20 (event sourcing); lab 05, choreography with Fastify and comparison |
-| Thu Dec 10 | Lesson 18 (CQRS); food delivery case, with matching a courier by distance (geospatial index) as a question (checkout saga and distributed inventory if time allows) |
-| Fri Dec 11 | Lessons 7, 8, 9; auth, 1 h (OAuth2 and OIDC, sessions vs JWT, RBAC); lab 09 (rate limiting), kept small |
-| Mon Dec 14 | Lessons 16, 17 |
-| Tue Dec 15 | Lessons 14, 23; voting system case, 20-min guided version |
-| Wed Dec 16 | Lab 08 and live tracking case; start lab 07 |
-| Thu Dec 17 | Finish lab 07, with OpenTelemetry tracing (Jaeger); notification system case |
-| Fri Dec 18 | Mock 1; lesson 22 (deployment strategies), theory, brought forward from phase 2 |
-| Mon Dec 21 | Architecture write-up of a system I built (kept private) |
-| Tue Dec 22 | Mock 2; catch-up: timed link shortener and comparison with a reference, lab 01 refactor |
-| Wed Dec 23 | Lesson 28 (observability), brought forward from phase 2; catch-up: voting system and email API in 45 min, lab 09 part 2 (rules engine, reasons per block, false positives) |
+| Thu Dec 3 | Lab 03 part 2, code (`Idempotency-Key` on payments, a signed webhook sender with retry, backoff and jitter); tests, README, lab 04 and the case moved to Dec 4 |
+| Fri Dec 4 | Lab 03 part 2 tests and README; lab 04 (event ingestion, parts 1 and 2); item view tracking case (1M, then 1B), with the serverless question at both scales |
+| Mon Dec 7 | Lesson 6 (monoliths and microservices) and optimistic vs pessimistic locks; lab 06, break it |
+| Tue Dec 8 | Distributed locks; lab 06, fix it (three strategies compared, fencing token) |
+| Wed Dec 9 | Lesson 19 (saga); lab 05, orchestration in NestJS |
+| Thu Dec 10 | Lesson 20 (event sourcing); lab 05, choreography with Fastify and comparison |
+| Fri Dec 11 | Lesson 18 (CQRS); food delivery case, with matching a courier by distance (geospatial index) as a question (checkout saga and distributed inventory if time allows) |
+| Mon Dec 14 | Lessons 7, 8, 9; auth, 1 h (OAuth2 and OIDC, sessions vs JWT, RBAC); lab 09 (rate limiting), kept small |
+| Tue Dec 15 | Lessons 16, 17 |
+| Wed Dec 16 | Lessons 14, 23; voting system case, 20-min guided version |
+| Thu Dec 17 | Lab 08 and live tracking case; start lab 07 |
+| Fri Dec 18 | Finish lab 07, with OpenTelemetry tracing (Jaeger); notification system case |
+| Mon Dec 21 | Mock 1; lesson 22 (deployment strategies), theory, brought forward from phase 2 |
+| Tue Dec 22 | Architecture write-up of a system I built (kept private) |
+| Wed Dec 23 | Mock 2; catch-up: timed link shortener and comparison with a reference, lab 01 refactor |
 | Thu Dec 24 – Fri Dec 25 | Holidays |
-| Mon Dec 28 | Mock 3; the phase 1 summary and what is left for phase 2 |
-| Tue Dec 29 | Lab 07 part 2, observability: Prometheus and Grafana metrics, logs carrying the trace id, an SLO and an error budget alert |
-| Wed Dec 30 | Lab 11, deployment strategies in Compose behind a proxy: rolling, blue/green, canary, health checks, rollback, expand/contract migrations. Phase 1 ends |
+| Mon Dec 28 | Lesson 28 (observability), brought forward from phase 2; catch-up: voting system and email API in 45 min, lab 09 part 2 (rules engine, reasons per block, false positives) |
+| Tue Dec 29 | Mock 3; what is left of the catch-up |
+| Wed Dec 30 | Lab 07 part 2, observability: Prometheus and Grafana metrics, logs carrying the trace id, an SLO and an error budget alert |
+| Thu Dec 31 | Lab 11, deployment strategies in Compose behind a proxy: rolling, blue/green, canary, health checks, rollback, expand/contract migrations; the phase 1 summary and what is left for phase 2. Phase 1 ends |
 
 Original plan, kept for reference:
 
