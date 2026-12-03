@@ -45,6 +45,9 @@ Last updated: 2026-12-03
 ## Next step
 
 1. Fri Dec 4: lab 03 part 2 tests and README with the measured numbers, then lab 04 (parts 1 and 2) and the item view tracking case, with the serverless question. These moved from Dec 3.
+   - Start with a walkthrough of the part 2 code, then the tests.
+   - Tests cover the happy path next to each refusal (a 422 check passed while the code refused every request): new key, repeated key, same key with a different body, missing header, signature valid, tampered, expired and with the wrong secret, webhook retried until the receiver is back, one payment attempt when the receiver is down.
+   - README known limits: keys never expire and are not scoped per customer; if the API dies before enqueueing, the payment waits for the client to retry (the outbox is the alternative); webhooks run one job at a time and have no DLQ.
 2. Rescheduled plan below (moved 3 working days on Nov 19, 3 more on Nov 23, 3 more on Nov 25 and 1 on Dec 3, no content dropped).
 3. Link shortener: the draw.io diagram is done; compare the design with a reference solution in the Dec 23–28 catch-up. The timed 45-minute version is in the same block.
 4. Lab 01: bring it in line with the new layout in `labs/README.md` (routes and clients as Fastify plugins, a `tsconfig.json` and `tsc --noEmit`). Goes to the Dec 23–28 catch-up.
