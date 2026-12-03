@@ -29,13 +29,14 @@ export async function setup(t: TestContext, options: { gatewayFailures?: number 
   const connection = createRedisConnection();
   const queue = new Queue<PaymentCaptured>(queueName, { connection });
   const queueEvents = new QueueEvents(queueName, { connection });
-  const worker = buildPaymentWorker({ pool, connection, queueName, dlqName: `${queueName}-dlq`, ...options });
+  const worker = buildPaymentWorker({ pool, connection, queueName, dlqName: `${queueName}-dlq`, webhooksName: `${queueName}-webhooks`, ...options });
 
   t.after(async () => {
     await worker.close();
     await queueEvents.close();
     await queue.obliterate({ force: true });
     await worker.deadLetters.obliterate({ force: true });
+    await worker.webhooks.obliterate({ force: true });
     await queue.close();
     await connection.quit();
     await pool.end();

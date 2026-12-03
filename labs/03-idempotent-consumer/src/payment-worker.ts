@@ -2,6 +2,7 @@ import type { Redis } from 'ioredis';
 import type pg from 'pg';
 import { Queue, UnrecoverableError, Worker } from 'bullmq';
 import type { DeadPayment, PaymentCaptured } from './payments.ts';
+import { enqueueWebhook } from './webhooks.ts';
 
 type PaymentWorkerOptions = {
   pool: pg.Pool;
@@ -10,6 +11,7 @@ type PaymentWorkerOptions = {
   dlqName: string;
   gatewayFailures?: number;
   crashAfterCommit?: boolean;
+  webhooksName: string;
 };
 
 function chargeGateway(attemptsMade: number, gatewayFailures: number): void {
@@ -55,9 +57,10 @@ async function recordPayment(pool: pg.Pool, message: PaymentCaptured): Promise<b
 }
 
 export function buildPaymentWorker(options: PaymentWorkerOptions) {
-  const { pool, connection, queueName, dlqName, gatewayFailures = 0, crashAfterCommit = false } = options;
+  const { pool, connection, queueName, dlqName, gatewayFailures = 0, crashAfterCommit = false, webhooksName } = options;
 
   const deadLetters = new Queue<DeadPayment>(dlqName, { connection });
+  const webhooks = new Queue<PaymentCaptured>(webhooksName, { connection });
 
   const worker = new Worker<PaymentCaptured>(
     queueName,
@@ -69,6 +72,8 @@ export function buildPaymentWorker(options: PaymentWorkerOptions) {
       chargeGateway(job.attemptsMade, gatewayFailures);
 
       const recorded = await recordPayment(pool, job.data);
+
+      await enqueueWebhook(webhooks, job.data);
 
       if (crashAfterCommit) {
         console.log(`job ${job.id}: crashing after commit`);
@@ -98,9 +103,11 @@ export function buildPaymentWorker(options: PaymentWorkerOptions) {
 
   return {
     deadLetters,
+    webhooks,
     async close() {
       await worker.close();
       await deadLetters.close();
+      await webhooks.close();
     },
   };
 }

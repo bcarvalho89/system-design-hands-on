@@ -5,6 +5,7 @@
   "scripts": {
     "start": "node --env-file=.env src/server.ts",
     "worker": "node --env-file=.env src/worker.ts",
+    "receiver": "node --env-file=.env src/receiver.ts",
     "produce": "node --env-file=.env src/produce.ts",
     "report": "node --env-file=.env src/report.ts",
     "typecheck": "tsc --noEmit",
