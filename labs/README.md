@@ -17,6 +17,8 @@ Follows the [Fastify testing guide](https://fastify.dev/docs/latest/Guides/Testi
 - Routes live in plugins under `src/routes/`, registered with `app.register`.
 - Shared clients (`pg` pool, Redis) are plugins wrapped with `fastify-plugin` that decorate the instance and close themselves in `onClose`.
 - Configuration comes from environment variables, checked at startup.
+- One query goes through `pool.query()`. `pool.connect()` with `release()` is only for queries that must share a connection, such as a transaction.
+- Route handlers don't catch errors they can't handle. Fastify logs the error and answers 500; a `catch` that only answers 500 hides the cause.
 - `tsc --noEmit` checks types. Node only strips types when it runs `.ts` files; it doesn't check them.
 - Node 26 also strips types in files run by `worker_threads` and `piscina`, so a worker can be a `.ts` file with no build step.
 
