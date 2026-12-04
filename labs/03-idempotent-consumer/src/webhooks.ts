@@ -11,7 +11,7 @@ const WEBHOOK_TIMEOUT_MS = 2000;
 const WEBHOOK_MAX_ATTEMPTS = 8;
 const WEBHOOK_BACKOFF_MS = 1000;
 
-export async function sendWebhook(message: PaymentCaptured): Promise<void> {
+export async function sendWebhook(message: PaymentCaptured, url = config.webhookUrl): Promise<void> {
   const body = JSON.stringify({
     eventId: `evt_${message.messageId}`,
     event: "payment.confirmed",
@@ -20,7 +20,7 @@ export async function sendWebhook(message: PaymentCaptured): Promise<void> {
   });
   const timestamp = Math.floor(Date.now() / 1000);
 
-  const response = await fetch(config.webhookUrl, {
+  const response = await fetch(url, {
     method: "POST",
     headers: {
       "content-type": "application/json",
@@ -45,12 +45,12 @@ export function enqueueWebhook(
   });
 }
 
-export function buildWebhookWorker(connection: Redis, queueName: string) {
+export function buildWebhookWorker(connection: Redis, queueName: string, url = config.webhookUrl) {
   const worker = new Worker<PaymentCaptured>(
     queueName,
     async (job) => {
       console.log(`${new Date().toISOString()} webhook job ${job.id}: attempt ${job.attemptsMade + 1}`);
-      await sendWebhook(job.data);
+      await sendWebhook(job.data, url);
     },
     { connection },
   );
