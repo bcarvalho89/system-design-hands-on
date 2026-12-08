@@ -8,7 +8,7 @@ System design labs: runnable experiments and interview-style case designs, follo
 
 The lessons come from the free material of the [Descomplicando o System Design](https://github.com/bcarvalho89/linuxtips-curso-descomplicando-o-system-design#materiais-de-aula) course (slides and articles by Matheus Fidelis). Phase 1 groups them by theme, so notes keep the course lesson number and can skip numbers. Short topics outside the syllabus, added because job posts ask for them (AWS and serverless in concept and auth on Nov 20, tRPC on Nov 22), show as "–" in the tables.
 
-- **Phase 1** (Nov 9, 2026 – Jan 4, 2027): 5 blocks of about a week. Blocks 1–4 cover 20 lessons; block 5 is for mock interviews, catch-up, and lessons 28 and 22, brought forward from phase 2 with a lab each. Moved 3 working days later on Nov 19, 3 more on Nov 23, 3 more on Nov 25, 1 on Dec 3 and 1 on Dec 4, without dropping content.
+- **Phase 1** (Nov 9, 2026 – Jan 5, 2027): 5 blocks of about a week. Blocks 1–4 cover 20 lessons; block 5 is for mock interviews, catch-up, and lessons 28 and 22, brought forward from phase 2 with a lab each. Moved 3 working days later on Nov 19, 3 more on Nov 23, 3 more on Nov 25, 1 on Dec 3, 1 on Dec 4 and 1 on Dec 7, without dropping content.
 - **Phase 2** (Feb 22 – Mar 1, 2027): the other 6 lessons in one block of 5 to 6 working days, as labs and cases in this repo.
 
 ## Progress
@@ -65,7 +65,7 @@ Lessons are grouped in blocks: 7–9 and the rate limiting lab on day 1, 16–17
 
 If a week runs tight, theory comes first. NestJS labs can fall back to plain Fastify.
 
-### Week 5 (Dec 22 – Jan 4): mock interviews, catch-up, observability and deployment
+### Week 5 (Dec 23 – Jan 5): mock interviews, catch-up, observability and deployment
 
 | Item | Status |
 | --- | --- |
