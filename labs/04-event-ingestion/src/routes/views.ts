@@ -1,7 +1,10 @@
 import type { FastifyInstance } from "fastify";
 import type pg from "pg";
+import { randomUUID } from "node:crypto";
+import type { Queue } from "bullmq";
+import { VIEWS_QUEUE, type ViewEvent } from "../views.ts";
 
-type ViewRoutesOptions = { pool: pg.Pool };
+type ViewRoutesOptions = { pool: pg.Pool; queue: Queue<ViewEvent> };
 
 const viewPostSchema = {
   body: {
@@ -25,7 +28,7 @@ const viewsGetSchema = {
 
 export async function viewRoutes(
   app: FastifyInstance,
-  { pool }: ViewRoutesOptions,
+  { pool, queue }: ViewRoutesOptions,
 ) {
   app.post<{ Body: { itemId: number } }>(
     "/views",
@@ -34,9 +37,17 @@ export async function viewRoutes(
     },
     async (request, reply) => {
       const { itemId } = request.body;
+      const eventId = randomUUID();
 
-      await pool.query("INSERT INTO views (item_id) VALUES ($1)", [itemId]);
-      return reply.code(202).send({ itemId });
+      const event: ViewEvent = {
+        eventId,
+        itemId,
+        viewedAt: new Date().toISOString(),
+      };
+
+      await queue.add("view", event, { removeOnComplete: true, removeOnFail: 1000});
+
+      return reply.code(202).send({ eventId });
     },
   );
 
@@ -48,14 +59,14 @@ export async function viewRoutes(
     async (request, reply) => {
       const { itemId } = request.params;
 
-      const results = await pool.query(
-        "SELECT count(*) FROM views WHERE item_id = $1",
+      const results = await pool.query<{ views: string }>(
+        "SELECT coalesce(sum(views), 0) AS views FROM item_views_hourly WHERE item_id = $1",
         [itemId],
       );
 
       return reply
         .code(200)
-        .send({ itemId, views: Number(results.rows[0].count) });
+        .send({ itemId, views: Number(results.rows[0].views) });
     },
   );
 }
