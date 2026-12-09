@@ -8,3 +8,10 @@ SELECT 1 + floor(random() * 10000)::int, now() - random() * interval '30 days'
 FROM generate_series(1, 4000000);
 
 VACUUM ANALYZE views;
+
+INSERT INTO item_views_hourly (item_id, hour, views)
+SELECT item_id, date_trunc('hour', viewed_at), count(*)
+FROM views
+GROUP BY 1, 2;
+
+VACUUM ANALYZE item_views_hourly;

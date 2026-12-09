@@ -2,7 +2,7 @@ import type { FastifyInstance } from "fastify";
 import type pg from "pg";
 import { randomUUID } from "node:crypto";
 import type { Queue } from "bullmq";
-import { VIEWS_QUEUE, type ViewEvent } from "../views.ts";
+import type { ViewEvent } from "../views.ts";
 
 type ViewRoutesOptions = { pool: pg.Pool; queue: Queue<ViewEvent> };
 
