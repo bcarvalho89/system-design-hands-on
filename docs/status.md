@@ -5,7 +5,7 @@ Last updated: 2026-12-09
 ## Done
 
 - Repo created with layout, README, working method (`CLAUDE.md`) and templates. First commit on 2026-11-06.
-- Plan set: phase 1 (Nov 9 – Dec 11, moved to Dec 16 on Nov 19, to Dec 21 on Nov 23 and to Dec 28 on Nov 25 and to Dec 30 on Nov 27 and to Dec 31 on Dec 3 and to Jan 4 on Dec 4 and to Jan 5 on Dec 7 and to Jan 6 on Dec 8 and to Jan 7 on Dec 9) follows the course lesson order in weeks 1–4, then week 5 for mock interviews, catch-up, and lessons 28 and 22 with a lab each; phase 2 (Feb 22 – Mar 1, 2027) covers the remaining lessons in one block. See the README.
+- Plan set: phase 1 (Nov 9 – Dec 11, moved to Dec 16 on Nov 19, to Dec 21 on Nov 23 and to Dec 28 on Nov 25 and to Dec 30 on Nov 27 and to Dec 31 on Dec 3 and to Jan 4 on Dec 4 and to Jan 5 on Dec 7 and to Jan 6 on Dec 8 and to Jan 7 on Dec 9 and to Jan 8 on Dec 10) follows the course lesson order in weeks 1–4, then week 5 for mock interviews, catch-up, and lessons 28 and 22 with a lab each; phase 2 (Feb 22 – Mar 1, 2027) covers the remaining lessons in one block. See the README.
 - Lessons 1 and 2 done on Nov 9: [network protocols](../notes/01-network-protocols.md) and [storage and I/O](../notes/02-storage-and-io.md).
 - Lab 01 started: [Docker Compose](../labs/01-index-and-cache/docker-compose.yml) with Postgres and Redis, a Fastify `GET /hello` route, the API in a container, and `POST /links` with schema validation.
 - Lesson 3 done on Nov 10: [CAP, ACID, BASE, PACELC](../notes/03-cap-acid-base-pacelc.md), with ACID shown in Postgres and the CAP and PACELC choices shown with a Redis replica.
@@ -77,7 +77,7 @@ No mock interview in week 1. Adjust as needed, and write the real dates here as 
 
 ## Later weeks (summary)
 
-Rescheduled on Nov 19, no content dropped. On Nov 20, two short topics outside the syllabus were added because job posts ask for them (AWS and serverless in concept, and auth), lab 03 got a payments-with-ledger scenario, and the food delivery case got a geospatial question. On Nov 23, after a few days off, everything moved 3 working days, and on Nov 25 another 3 for more days off. On Nov 27, lessons 28 and 22 got a lab each on Dec 29 and 30, so phase 1 ends on Wed Dec 30; Dec 24 and 25 are holidays. Weekends are not counted on for catch-up any more. On Dec 3 everything from Dec 4 moved 1 working day, so phase 1 ends on Thu Dec 31, with the phase 1 summary last. On Dec 4 everything from Dec 7 moved 1 working day more, so phase 1 ends on Mon Jan 4, the day the AI track was set to start; the whole calendar, AI track included, gets reviewed later. On Dec 7, a short day, everything from Dec 8 moved 1 more working day: phase 1 ends on Tue Jan 5. On Dec 8, lab 04 part 2 took the whole day, so everything from Dec 10 moved 1 more working day: phase 1 ends on Wed Jan 6. On Dec 9 the lab 04 tests and README took the day, so everything from Dec 10 moved 1 more working day: phase 1 ends on Thu Jan 7. Labs are numbered by topic, not by the order they are done.
+Rescheduled on Nov 19, no content dropped. On Nov 20, two short topics outside the syllabus were added because job posts ask for them (AWS and serverless in concept, and auth), lab 03 got a payments-with-ledger scenario, and the food delivery case got a geospatial question. On Nov 23, after a few days off, everything moved 3 working days, and on Nov 25 another 3 for more days off. On Nov 27, lessons 28 and 22 got a lab each on Dec 29 and 30, so phase 1 ends on Wed Dec 30; Dec 24 and 25 are holidays. Weekends are not counted on for catch-up any more. On Dec 3 everything from Dec 4 moved 1 working day, so phase 1 ends on Thu Dec 31, with the phase 1 summary last. On Dec 4 everything from Dec 7 moved 1 working day more, so phase 1 ends on Mon Jan 4, the day the AI track was set to start; the whole calendar, AI track included, gets reviewed later. On Dec 7, a short day, everything from Dec 8 moved 1 more working day: phase 1 ends on Tue Jan 5. On Dec 8, lab 04 part 2 took the whole day, so everything from Dec 10 moved 1 more working day: phase 1 ends on Wed Jan 6. On Dec 9 the lab 04 tests and README took the day, so everything from Dec 10 moved 1 more working day: phase 1 ends on Thu Jan 7. On Dec 10, after the first timed case, a 15-minute drill of the first 20 minutes of an interview went into Dec 14, 16 and 18, and Dec 31 became a light day: its catch-up and a redo of the item view tracking case moved to Jan 6, and the last two labs one day later, so phase 1 ends on Fri Jan 8. Labs are numbered by topic, not by the order they are done.
 
 | Day | Content |
 | --- | --- |
@@ -94,11 +94,11 @@ Rescheduled on Nov 19, no content dropped. On Nov 20, two short topics outside t
 | Wed Dec 9 | Lab 04 part 2 tests and README. The item view tracking case moved to Dec 10 |
 | Thu Dec 10 | Item view tracking case (1M, then 1B), with the serverless question at both scales. From Dec 9 |
 | Fri Dec 11 | Lesson 6 (monoliths and microservices) and optimistic vs pessimistic locks; lab 06, break it |
-| Mon Dec 14 | Distributed locks; lab 06, fix it (three strategies compared, fencing token) |
+| Mon Dec 14 | 20-minute drill (requirements, estimates, high-level design as text, 15 min on the clock); distributed locks; lab 06, fix it (three strategies compared, fencing token) |
 | Tue Dec 15 | Lesson 19 (saga); lab 05, orchestration in NestJS |
-| Wed Dec 16 | Lesson 20 (event sourcing); lab 05, choreography with Fastify and comparison |
+| Wed Dec 16 | 20-minute drill; lesson 20 (event sourcing); lab 05, choreography with Fastify and comparison |
 | Thu Dec 17 | Lesson 18 (CQRS); food delivery case, with matching a courier by distance (geospatial index) as a question (checkout saga and distributed inventory if time allows) |
-| Fri Dec 18 | Lessons 7, 8, 9; auth, 1 h (OAuth2 and OIDC, sessions vs JWT, RBAC); lab 09 (rate limiting), kept small |
+| Fri Dec 18 | 20-minute drill; lessons 7, 8, 9; auth, 1 h (OAuth2 and OIDC, sessions vs JWT, RBAC); lab 09 (rate limiting), kept small |
 | Mon Dec 21 | Lessons 16, 17 |
 | Tue Dec 22 | Lessons 14, 23; voting system case, 20-min guided version |
 | Wed Dec 23 | Lab 08 and live tracking case; start lab 07 |
@@ -106,12 +106,13 @@ Rescheduled on Nov 19, no content dropped. On Nov 20, two short topics outside t
 | Mon Dec 28 | Finish lab 07, with OpenTelemetry tracing (Jaeger); notification system case |
 | Tue Dec 29 | Mock 1; lesson 22 (deployment strategies), theory, brought forward from phase 2 |
 | Wed Dec 30 | Architecture write-up of a system I built (kept private) |
-| Thu Dec 31 | Mock 2; catch-up: timed link shortener and comparison with a reference, lab 01 refactor |
+| Thu Dec 31 | Light day: mock 2 if there is time; if not, it moves to Fri Jan 8 |
 | Fri Jan 1 | Holiday |
 | Mon Jan 4 | Lesson 28 (observability), brought forward from phase 2; catch-up: voting system and email API in 45 min, lab 09 part 2 (rules engine, reasons per block, false positives) |
 | Tue Jan 5 | Mock 3; what is left of the catch-up |
-| Wed Jan 6 | Lab 07 part 2, observability: Prometheus and Grafana metrics, logs carrying the trace id, an SLO and an error budget alert |
-| Thu Jan 7 | Lab 11, deployment strategies in Compose behind a proxy: rolling, blue/green, canary, health checks, rollback, expand/contract migrations; the phase 1 summary and what is left for phase 2. Phase 1 ends |
+| Wed Jan 6 | Catch-up: timed link shortener and comparison with a reference; item view tracking redone from scratch in 45 min, without looking, and compared with the Dec 10 version; lab 01 refactor. From Dec 31 |
+| Thu Jan 7 | Lab 07 part 2, observability: Prometheus and Grafana metrics, logs carrying the trace id, an SLO and an error budget alert |
+| Fri Jan 8 | Lab 11, deployment strategies in Compose behind a proxy: rolling, blue/green, canary, health checks, rollback, expand/contract migrations; the phase 1 summary and what is left for phase 2. Phase 1 ends |
 
 Original plan, kept for reference:
 
