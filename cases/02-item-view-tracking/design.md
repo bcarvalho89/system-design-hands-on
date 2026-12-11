@@ -88,7 +88,11 @@ item_views_hourly {
 
 ## 5. High-level design
 
-Worked out in the review, as text. The diagram is still to do.
+Worked out in the review, as text; the diagram was drawn on Dec 11.
+
+![Item view tracking: ingestion and query paths](diagram.png)
+
+Source: [diagram.drawio](diagram.drawio), editable in draw.io.
 
 Ingestion:
 
