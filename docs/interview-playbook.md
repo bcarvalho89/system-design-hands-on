@@ -15,6 +15,14 @@ A one-page routine for a 45-minute design round. Read it before each timed case 
 
 If minute 20 comes and nothing is drawn, stop and draw. Deep dives go into pieces that are already on the board.
 
+Drawing it, in 5 to 8 minutes:
+
+- One box per component and one cylinder per store. The same database drawn twice reads as two databases.
+- A short label on every arrow: what travels or what happens (`enqueue 1 event`, `batch of N`, `1 transaction`). Labels show more than boxes.
+- Put each label on the arrow where it happens: batching is queue → worker, not API → queue.
+- No flowchart diamonds and no schema tables: checks go in an arrow label, the schema stays in the data model step.
+- Paths, endpoints and response shapes match the API step.
+
 ## Requirements: questions to ask
 
 - **Who uses it, and what does each one do?** One functional requirement per actor and action.
