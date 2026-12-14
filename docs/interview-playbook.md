@@ -37,8 +37,10 @@ Say out loud what is out of scope. Cutting scope scores; listing everything cost
 ## Estimates
 
 - Per second = per month ÷ 2.6M (seconds in a month). Per day ÷ 86,400 (about 10⁵).
+- Shortcut: **1M per month ≈ 0.4/s**, so 1B per month ≈ 400/s. Scale from there.
 - Peak = average × a factor you state (for example 10×).
 - Storage = bytes per record × records. Guess the record size directly (~100 bytes for a small event, indexes included).
+- Shortcut: **K × M = G** and **K × G = T**. 500 bytes = 0.5 KB, so 0.5 K × 5 M = 2.5 GB per month; × 12 = 30 GB per year.
 - **Count zeros, don't multiply.** K = 10³, M = 10⁶, G/B = 10⁹, T = 10¹². 100 × 12B = 10² × 12 × 10⁹ = 1.2 × 10¹² = 1.2 TB.
 - **ms to s: divide by 1,000.** 100 ms = 0.1 s.
 - **Write the unit next to every number.** 400M events is not 400 MB.
@@ -64,9 +66,13 @@ Walk through this list after the estimates. Each line: what triggers it, the pie
 | If… | Then… | Cost |
 | --- | --- | --- |
 | The read aggregates many rows (counts, sums, per hour) | Pre-aggregate on write into a small read table | Lag; a second write to keep right |
+| The read shows an average | Store the sum and the count, updated in the write's transaction; divide on read | An edit or a delete must adjust both |
 | Writes/s is above what one row per commit can do | Queue plus batched writes | Lag; a queue to run; redelivery |
 | A message can arrive twice (retry, redelivery, client resend) | An id created **at the source** plus a unique key (`ON CONFLICT DO NOTHING`) | Storing the ids |
 | A batch also updates a counter | Same transaction; increment only by the rows `RETURNING` gave back | — |
+| A request calls several services in sequence | Keep synchronous only the calls whose answer it needs; the rest goes to a queue (outbox) | Availabilities multiply (3 × 99.9% ≈ 99.7%); lag on what is queued |
+| A later step fails after an earlier service has committed | Compensation: a new operation that cancels the effect (`reserved` → `released`), plus an expiry on the reservation | Intermediate states visible; compensations must be idempotent |
+| A heavy report slows down the main path | Read replica; its own database fed by events if the schema coupling hurts | Lag; one more piece to run |
 | Reads and writes have very different traffic | Separate services (same code, two entry points) | Two things to deploy and watch |
 | A dependency can be slow, not just down | Short timeout, fail fast | Some requests fail instead of waiting |
 | Retries | Backoff with jitter; attempts that cover a realistic outage, or pause consuming (circuit breaker); DLQ for the rest | Delay; a DLQ to replay |

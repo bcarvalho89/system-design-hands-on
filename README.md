@@ -8,8 +8,8 @@ System design labs: runnable experiments and interview-style case designs, follo
 
 The lessons come from the free material of the [Descomplicando o System Design](https://github.com/bcarvalho89/linuxtips-curso-descomplicando-o-system-design#materiais-de-aula) course (slides and articles by Matheus Fidelis). Phase 1 groups them by theme, so notes keep the course lesson number and can skip numbers. Short topics outside the syllabus, added because job posts ask for them (AWS and serverless in concept and auth on Nov 20, tRPC on Nov 22), show as "–" in the tables.
 
-- **Phase 1** (Nov 9, 2026 – Jan 11, 2027): 5 blocks of about a week. Blocks 1–4 cover 20 lessons; block 5 is for mock interviews, catch-up, and lessons 28 and 22, brought forward from phase 2 with a lab each. Moved 3 working days later on Nov 19, 3 more on Nov 23, 3 more on Nov 25, 1 on Dec 3, 1 on Dec 4, 1 on Dec 7, 1 on Dec 8, 1 on Dec 9, 1 on Dec 10 and 1 on Dec 14, without dropping content.
-- **Phase 2** (Feb 22 – Mar 1, 2027): the other 6 lessons in one block of 5 to 6 working days, as labs and cases in this repo.
+- **Phase 1** (Nov 9, 2026 – Jan 7, 2027): 5 blocks of about a week. Blocks 1–4 cover 20 lessons; block 5 is for mock interviews, catch-up, and lessons 28 and 22, brought forward from phase 2 (their labs are in phase 2). Moved 3 working days later on Nov 19, 3 more on Nov 23, 3 more on Nov 25, 1 on Dec 3, 1 on Dec 4, 1 on Dec 7, 1 on Dec 8, 1 on Dec 9, 1 on Dec 10 and 1 on Dec 14, without dropping content. On Dec 14 the last two labs also went to phase 2, so phase 1 ends on Jan 7.
+- **Phase 2** (Mar 19 – 31, 2027): the other 6 lessons and 2 labs (observability and deployment) in one block of 8 working days, as labs and cases in this repo.
 
 ## Progress
 
@@ -41,7 +41,7 @@ Status: `todo`, `doing`, `done`. The number is the lesson number in the course o
 
 | # | Topic | Case | Lab | Status |
 | --- | --- | --- | --- | --- |
-| 6 | [Monoliths and microservices](https://fidelissauro.dev/monolitos-microservicos/) | | | todo |
+| 6 | [Monoliths and microservices](https://fidelissauro.dev/monolitos-microservicos/) | | | done |
 | 18 | [CQRS](https://fidelissauro.dev/cqrs/) | | | todo |
 | 19 | [Saga](https://fidelissauro.dev/saga-pattern/) | Distributed checkout with saga; flash promo for food delivery (choreography vs orchestration) | 05: saga orchestration in NestJS vs choreography with Fastify consumers | todo |
 | 20 | [Event sourcing](https://fidelissauro.dev/event-sourcing/) | | | todo |
@@ -65,7 +65,7 @@ Lessons are grouped in blocks: 7–9 and the rate limiting lab on day 1, 16–17
 
 If a week runs tight, theory comes first. NestJS labs can fall back to plain Fastify.
 
-### Week 5 (Dec 30 – Jan 11): mock interviews, catch-up, observability and deployment
+### Week 5 (Dec 31 – Jan 7): mock interviews, catch-up, observability and deployment theory
 
 | Item | Status |
 | --- | --- |
@@ -76,8 +76,6 @@ If a week runs tight, theory comes first. NestJS labs can fall back to plain Fas
 | Email sending API, 45-min version (if time allows) | todo |
 | Lesson 28, [observability](https://fidelissauro.dev/observabilidade/) (metrics, logs, tracing, SLOs), brought forward from phase 2 | todo |
 | Lesson 22, [deployment strategies](https://fidelissauro.dev/deployment-strategies/) (rolling, blue/green, canary), brought forward from phase 2 | todo |
-| Lab 07 part 2, observability: Prometheus and Grafana metrics, logs carrying the trace id, an SLO and an error budget alert | todo |
-| Lab 11, deployment strategies in Compose behind a proxy: rolling, blue/green and canary, health checks, rollback, expand/contract migrations | todo |
 | Catch-up on anything left from weeks 1–4 | todo |
 | Summary of what I learned in phase 1 | todo |
 
@@ -87,9 +85,9 @@ Mock interviews, one per format:
 2. Frontend design and architecture, 60 min, in English, no AI: real-time UI, API contracts, BFF.
 3. High-level design with pushback, 60 min, in Portuguese: the interviewer pushes failures against the design (messaging, locks, idempotency, concurrency).
 
-### Phase 2 (Feb 22 – Mar 1, 2027): the remaining lessons, as labs and cases in this repo
+### Phase 2 (Mar 19 – 31, 2027): the remaining lessons, as labs and cases in this repo
 
-Lessons 28 (observability) and 22 (deployment strategies) moved to week 5, because job posts ask for them, and each got a lab there.
+Lessons 28 (observability) and 22 (deployment strategies) moved to week 5, because job posts ask for them. Their labs stay here.
 
 | # | Topic | Status |
 | --- | --- | --- |
@@ -99,6 +97,8 @@ Lessons 28 (observability) and 22 (deployment strategies) moved to week 5, becau
 | 25 | [Bulkhead](https://fidelissauro.dev/bulkheads/) | todo |
 | 26 | [Cell-based architecture](https://fidelissauro.dev/cell-based/) | todo |
 | 27 | [Single point of failure](https://fidelissauro.dev/single-point-of-failure/) | todo |
+| – | Lab 07 part 2, observability: Prometheus and Grafana metrics, logs carrying the trace id, an SLO and an error budget alert | todo |
+| – | Lab 11, deployment strategies in Compose behind a proxy: rolling, blue/green and canary, health checks, rollback, expand/contract migrations | todo |
 
 Current state and next step: [docs/status.md](docs/status.md).
 

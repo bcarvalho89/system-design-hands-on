@@ -5,7 +5,7 @@ Last updated: 2026-12-14
 ## Done
 
 - Repo created with layout, README, working method (`CLAUDE.md`) and templates. First commit on 2026-11-06.
-- Plan set: phase 1 (Nov 9 – Dec 11, moved to Dec 16 on Nov 19, to Dec 21 on Nov 23 and to Dec 28 on Nov 25 and to Dec 30 on Nov 27 and to Dec 31 on Dec 3 and to Jan 4 on Dec 4 and to Jan 5 on Dec 7 and to Jan 6 on Dec 8 and to Jan 7 on Dec 9 and to Jan 8 on Dec 10 and to Jan 11 on Dec 14) follows the course lesson order in weeks 1–4, then week 5 for mock interviews, catch-up, and lessons 28 and 22 with a lab each; phase 2 (Feb 22 – Mar 1, 2027) covers the remaining lessons in one block. See the README.
+- Plan set: phase 1 (Nov 9 – Dec 11, moved to Dec 16 on Nov 19, to Dec 21 on Nov 23 and to Dec 28 on Nov 25 and to Dec 30 on Nov 27 and to Dec 31 on Dec 3 and to Jan 4 on Dec 4 and to Jan 5 on Dec 7 and to Jan 6 on Dec 8 and to Jan 7 on Dec 9 and to Jan 8 on Dec 10 and to Jan 11 on Dec 14, then back to Jan 7 the same day, with two labs going to phase 2) follows the course lesson order in weeks 1–4, then week 5 for mock interviews, catch-up, and lessons 28 and 22; phase 2 (Mar 19 – 31, 2027) covers the remaining lessons and the labs of those two in one block. See the README.
 - Lessons 1 and 2 done on Nov 9: [network protocols](../notes/01-network-protocols.md) and [storage and I/O](../notes/02-storage-and-io.md).
 - Lab 01 started: [Docker Compose](../labs/01-index-and-cache/docker-compose.yml) with Postgres and Redis, a Fastify `GET /hello` route, the API in a container, and `POST /links` with schema validation.
 - Lesson 3 done on Nov 10: [CAP, ACID, BASE, PACELC](../notes/03-cap-acid-base-pacelc.md), with ACID shown in Postgres and the CAP and PACELC choices shown with a Redis replica.
@@ -49,13 +49,14 @@ Last updated: 2026-12-14
 - Dec 9: throughput warm-up right in reverse (5,861 req/s × 8 ms ≈ 47 in flight, against 50 `autocannon` connections); review item 1 missed again (guessed `rowCount` is `undefined`; `psql` showed `INSERT 0 0`, and `rows` is what comes back empty with `RETURNING`). Lab 04 part 2 finished: the worker moved into `buildViewWorker` so tests can start one on their own queue, and 5 tests, each seen failing with its fix off. Learned on the way: without `ON CONFLICT DO NOTHING` the `UNIQUE` still blocks the duplicate but throws, so one repeated event fails the whole batch; `worker.close()` waits for active jobs, so it takes up to the 1 s flush interval, and `close(true)` lost the 3 pending events; `Number(null)` is 0, so the `coalesce` alone could not be seen failing. The [README](../labs/04-event-ingestion/README.md) has the part 2 numbers, and the seed now backfills the hourly table. The case did not fit (started at 20:23); it moved to Dec 10.
 - Dec 10: throughput warm-up right (concurrency 2, batches of 100 in 200 ms = 1,000 events/s; called the lanes "queues"). Review item 1 half right: no error and `rowCount` 0, but expected `RETURNING` to bring back the conflicting row; `psql` showed `(0 rows)`. Item view tracking case done: the 20-minute guided version at 1M events a month (direct `INSERT` is enough, index `(item_id, viewed_at)`, Lambda for idle traffic) and the timed 45-minute version at 1B, then the review, with [the design and "What I got wrong"](../cases/02-item-view-tracking/design.md). Main gaps: no high-level design before the deep dives, `COUNT` over raw events until asked, storage off by 1,000 (GB vs TB), unit slips. Found on the way: lab 04 creates `event_id` in the route, so a browser resend counts twice. Review item 9 added (orders of magnitude and units).
 - Dec 11, short day: throughput warm-up right (8 lanes × 1000 ÷ 40 ms = 200 jobs/s; noted the `pg` pool of 10 is not the limit). Review item 1 missed again (expected `RETURNING` to bring back the existing row), then said in his words that an empty `RETURNING` means the event was already processed. Item view tracking diagram drawn in draw.io (about 30 min, with the text as a guide) and added to [section 5](../cases/02-item-view-tracking/design.md). Lesson 6, locks and lab 06 part 1 not started; moved to the weekend.
+- Dec 14, short day: throughput warm-up right (20 lanes against a `pg` pool of 5, 50 ms per job = 100 jobs/s, the pool is the limit). Review item 1 missed again (put the conflicting row in `RETURNING`), then right on a redelivered batch after the explanation. First 15-minute drill, product reviews at 5M writes and 1B page views a month: reached the design, 4 minutes over, with the requirements taking most of the time. Units right; the peak was not computed and the arrows had no labels. The average and total kept on the product row were my idea, but I only said so when asked. Review items 16 (functional vs non-functional) and 17 (large numbers without a calculator) added. Lesson 6 done: [monoliths and microservices](../notes/06-monoliths-and-microservices.md), in 3 blocks without a lab (shared resources and the distributed monolith; latency, availability and consistency costs, with a compensation; where to draw the lines). Locks and lab 06 part 1 not done.
 
 ## Next step
 
-1. Mon Dec 14: 20-minute drill; lesson 6 (monoliths and microservices) and optimistic vs pessimistic locks; lab 06, break it.
-   - Open with a throughput question and 1–2 items from `lessons/review.md` (item 9 is new).
+1. Tue Dec 15, morning only: optimistic vs pessimistic locks. Lab 06 (break it, then fix it) and distributed locks go to Wed Dec 16, which is a long day.
+   - Open with a throughput question and 1–2 items from `lessons/review.md` (16 and 17 are new; item 1 is still open).
    - Lab 04: add the `event_id`-from-the-route gap to the README (the browser should create it), if Bruno agrees.
-2. Rescheduled plan below (moved 3 working days on Nov 19, 3 more on Nov 23, 3 more on Nov 25, 1 on Dec 3, 1 on Dec 4, 1 on Dec 7, 1 on Dec 8, 1 on Dec 9 and 1 on Dec 14, no content dropped).
+2. Rescheduled plan below (moved 3 working days on Nov 19, 3 more on Nov 23, 3 more on Nov 25, 1 on Dec 3, 1 on Dec 4, 1 on Dec 7, 1 on Dec 8, 1 on Dec 9 and 1 on Dec 14, no content dropped; Dec 15 to 30 moved 1 more on the evening of Dec 14).
 3. Link shortener: the draw.io diagram is done; compare the design with a reference solution in the catch-up. The timed 45-minute version is in the same block.
 4. Lab 01: bring it in line with the new layout in `labs/README.md` (routes and clients as Fastify plugins, a `tsconfig.json` and `tsc --noEmit`). Goes to the catch-up.
 
@@ -77,7 +78,7 @@ No mock interview in week 1. Adjust as needed, and write the real dates here as 
 
 ## Later weeks (summary)
 
-Rescheduled on Nov 19, no content dropped. On Nov 20, two short topics outside the syllabus were added because job posts ask for them (AWS and serverless in concept, and auth), lab 03 got a payments-with-ledger scenario, and the food delivery case got a geospatial question. On Nov 23, after a few days off, everything moved 3 working days, and on Nov 25 another 3 for more days off. On Nov 27, lessons 28 and 22 got a lab each on Dec 29 and 30, so phase 1 ends on Wed Dec 30; Dec 24 and 25 are holidays. Weekends are not counted on for catch-up any more. On Dec 3 everything from Dec 4 moved 1 working day, so phase 1 ends on Thu Dec 31, with the phase 1 summary last. On Dec 4 everything from Dec 7 moved 1 working day more, so phase 1 ends on Mon Jan 4, the day the AI track was set to start; the whole calendar, AI track included, gets reviewed later. On Dec 7, a short day, everything from Dec 8 moved 1 more working day: phase 1 ends on Tue Jan 5. On Dec 8, lab 04 part 2 took the whole day, so everything from Dec 10 moved 1 more working day: phase 1 ends on Wed Jan 6. On Dec 9 the lab 04 tests and README took the day, so everything from Dec 10 moved 1 more working day: phase 1 ends on Thu Jan 7. On Dec 10, after the first timed case, a 15-minute drill of the first 20 minutes of an interview went into Dec 14, 16 and 18, and Dec 31 became a light day: its catch-up and a redo of the item view tracking case moved to Jan 6, and the last two labs one day later, so phase 1 ends on Fri Jan 8. Lesson 6, locks and lab 06 part 1 were not done on Dec 11 or on the weekend, so on Dec 14 everything moved 1 more working day: phase 1 ends on Mon Jan 11. The drills stay on Dec 14, 16 and 18, and Dec 31 stays a light day. Labs are numbered by topic, not by the order they are done.
+Rescheduled on Nov 19, no content dropped. On Nov 20, two short topics outside the syllabus were added because job posts ask for them (AWS and serverless in concept, and auth), lab 03 got a payments-with-ledger scenario, and the food delivery case got a geospatial question. On Nov 23, after a few days off, everything moved 3 working days, and on Nov 25 another 3 for more days off. On Nov 27, lessons 28 and 22 got a lab each on Dec 29 and 30, so phase 1 ends on Wed Dec 30; Dec 24 and 25 are holidays. Weekends are not counted on for catch-up any more. On Dec 3 everything from Dec 4 moved 1 working day, so phase 1 ends on Thu Dec 31, with the phase 1 summary last. On Dec 4 everything from Dec 7 moved 1 working day more, so phase 1 ends on Mon Jan 4, the day the AI track was set to start; the whole calendar, AI track included, gets reviewed later. On Dec 7, a short day, everything from Dec 8 moved 1 more working day: phase 1 ends on Tue Jan 5. On Dec 8, lab 04 part 2 took the whole day, so everything from Dec 10 moved 1 more working day: phase 1 ends on Wed Jan 6. On Dec 9 the lab 04 tests and README took the day, so everything from Dec 10 moved 1 more working day: phase 1 ends on Thu Jan 7. On Dec 10, after the first timed case, a 15-minute drill of the first 20 minutes of an interview went into Dec 14, 16 and 18, and Dec 31 became a light day: its catch-up and a redo of the item view tracking case moved to Jan 6, and the last two labs one day later, so phase 1 ends on Fri Jan 8. Lesson 6, locks and lab 06 part 1 were not done on Dec 11 or on the weekend, so on Dec 14 everything moved 1 more working day: phase 1 ends on Mon Jan 11. The drills stay on Dec 14, 16 and 18, and Dec 31 stays a light day. On the evening of Dec 14, with no time on the afternoon of Dec 15, the content of Dec 15 to 30 moved 1 more working day. Jan 4 takes mock 1 and lesson 22, and the architecture write-up joins mock 3 on Jan 6. Lab 07 part 2 and lab 11 go to phase 2, which moves to Mar 19 – 31, so phase 1 ends on Thu Jan 7. These dates are estimates. Labs are numbered by topic, not by the order they are done.
 
 | Day | Content |
 | --- | --- |
@@ -94,26 +95,24 @@ Rescheduled on Nov 19, no content dropped. On Nov 20, two short topics outside t
 | Wed Dec 9 | Lab 04 part 2 tests and README. The item view tracking case moved to Dec 10 |
 | Thu Dec 10 | Item view tracking case (1M, then 1B), with the serverless question at both scales. From Dec 9 |
 | Fri Dec 11 | Short day: case 02 diagram. Lesson 6, locks and lab 06 part 1 moved to the weekend, then to Dec 14 |
-| Mon Dec 14 | 20-minute drill (requirements, estimates, high-level design as text, 15 min on the clock); lesson 6 (monoliths and microservices) and optimistic vs pessimistic locks; lab 06, break it. From Dec 11 |
-| Tue Dec 15 | Distributed locks; lab 06, fix it (three strategies compared, fencing token) |
-| Wed Dec 16 | 20-minute drill; lesson 19 (saga); lab 05, orchestration in NestJS |
-| Thu Dec 17 | Lesson 20 (event sourcing); lab 05, choreography with Fastify and comparison |
-| Fri Dec 18 | 20-minute drill; lesson 18 (CQRS); food delivery case, with matching a courier by distance (geospatial index) as a question (checkout saga and distributed inventory if time allows) |
-| Mon Dec 21 | Lessons 7, 8, 9; auth, 1 h (OAuth2 and OIDC, sessions vs JWT, RBAC); lab 09 (rate limiting), kept small |
-| Tue Dec 22 | Lessons 16, 17 |
-| Wed Dec 23 | Lessons 14, 23; voting system case, 20-min guided version |
+| Mon Dec 14 | Short day: 20-minute drill (product reviews); lesson 6. Locks and lab 06 part 1 moved to Dec 15 |
+| Tue Dec 15 | Morning only: optimistic vs pessimistic locks (from Dec 14) |
+| Wed Dec 16 | 20-minute drill; lab 06, break it; distributed locks; lab 06, fix it (three strategies compared, fencing token) |
+| Thu Dec 17 | Lesson 19 (saga); lab 05, orchestration in NestJS |
+| Fri Dec 18 | 20-minute drill; lesson 20 (event sourcing); lab 05, choreography with Fastify and comparison |
+| Mon Dec 21 | Lesson 18 (CQRS); food delivery case, with matching a courier by distance (geospatial index) as a question (checkout saga and distributed inventory if time allows) |
+| Tue Dec 22 | Lessons 7, 8, 9; auth, 1 h (OAuth2 and OIDC, sessions vs JWT, RBAC); lab 09 (rate limiting), kept small |
+| Wed Dec 23 | Lessons 16, 17 |
 | Thu Dec 24 – Fri Dec 25 | Holidays |
-| Mon Dec 28 | Lab 08 and live tracking case; start lab 07 |
-| Tue Dec 29 | Finish lab 07, with OpenTelemetry tracing (Jaeger); notification system case |
-| Wed Dec 30 | Mock 1; lesson 22 (deployment strategies), theory, brought forward from phase 2 |
-| Thu Dec 31 | Light day: mock 2 if there is time; if not, it moves to Mon Jan 11 |
+| Mon Dec 28 | Lessons 14, 23; voting system case, 20-min guided version |
+| Tue Dec 29 | Lab 08 and live tracking case; start lab 07 |
+| Wed Dec 30 | Finish lab 07, with OpenTelemetry tracing (Jaeger); notification system case |
+| Thu Dec 31 | Light day: mock 2 if there is time; if not, it moves to Jan 6 or 7 |
 | Fri Jan 1 | Holiday |
-| Mon Jan 4 | Architecture write-up of a system I built (kept private) |
+| Mon Jan 4 | Mock 1; lesson 22 (deployment strategies), theory, brought forward from phase 2 |
 | Tue Jan 5 | Lesson 28 (observability), brought forward from phase 2; catch-up: voting system and email API in 45 min, lab 09 part 2 (rules engine, reasons per block, false positives) |
-| Wed Jan 6 | Mock 3; what is left of the catch-up |
-| Thu Jan 7 | Catch-up: timed link shortener and comparison with a reference; item view tracking redone from scratch in 45 min, without looking, and compared with the Dec 10 version; lab 01 refactor. From Dec 31 |
-| Fri Jan 8 | Lab 07 part 2, observability: Prometheus and Grafana metrics, logs carrying the trace id, an SLO and an error budget alert |
-| Mon Jan 11 | Lab 11, deployment strategies in Compose behind a proxy: rolling, blue/green, canary, health checks, rollback, expand/contract migrations; the phase 1 summary and what is left for phase 2. Phase 1 ends |
+| Wed Jan 6 | Mock 3; architecture write-up of a system I built (kept private); what is left of the catch-up |
+| Thu Jan 7 | Catch-up: timed link shortener and comparison with a reference; item view tracking redone from scratch in 45 min, without looking, and compared with the Dec 10 version; lab 01 refactor. From Dec 31. Last, the phase 1 summary and what is left for phase 2 (opens phase 2 if it doesn't fit). Phase 1 ends |
 
 Original plan, kept for reference:
 
@@ -126,9 +125,12 @@ Original plan, kept for reference:
   - Days 4–5: lab 08 (live tracking over WebSocket) first and kept short, then lab 07 (NestJS BFF with timeouts, retry, circuit breaker), and the notification system case. If lab 07 runs late, it moves to week 5.
 - Week 5 (Dec 7–11): three mock interviews, one per format in the README; the voting system and the email sending API in their 45-minute versions if time allows; catch-up on anything left; a summary of what phase 1 taught me, added to the README.
 
-## Phase 2 (Feb 22 – Mar 1, 2027)
+## Phase 2 (Mar 19 – 31, 2027)
 
-One block of 5 to 6 working days: lessons 10, 15, 24, 25, 26 and 27, as labs and cases in this repo. See the README.
+One block of 8 working days: lessons 10, 15, 24, 25, 26 and 27, as labs and cases in this repo, plus two labs from phase 1. See the README.
+
+- [ ] Lab 07 part 2, observability: Prometheus and Grafana metrics, logs carrying the trace id, an SLO and an error budget alert.
+- [ ] Lab 11, deployment strategies in Compose behind a proxy: rolling, blue/green, canary, health checks, rollback, expand/contract migrations.
 
 Optional, one day, in the same block:
 
