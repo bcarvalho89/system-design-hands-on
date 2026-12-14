@@ -25,6 +25,11 @@ Drawing it, in 5 to 8 minutes:
 
 ## Requirements: questions to ask
 
+- **Functional** is what someone does or sees ("the page shows the 5 latest reviews"). **Non-functional** is how well the system does it, with a number ("handles 5× the average at peak"). In doubt, write it down anywhere and move on: a missing requirement costs more than a misplaced one.
+- Stop at minute 5, even if the list is incomplete.
+
+Questions that find them:
+
 - **Who uses it, and what does each one do?** One functional requirement per actor and action.
 - **How fresh must the read be?** Seconds, minutes, real time. Minutes of lag allow a queue and batching.
 - **What is worse, losing data or counting it twice?** It picks at-least-once with dedup, or accepting a small loss.
