@@ -76,6 +76,8 @@ Walk through this list after the estimates. Each line: what triggers it, the pie
 | A message can arrive twice (retry, redelivery, client resend) | An id created **at the source** plus a unique key (`ON CONFLICT DO NOTHING`) | Storing the ids |
 | A batch also updates a counter | Same transaction; increment only by the rows `RETURNING` gave back | — |
 | A request calls several services in sequence | Keep synchronous only the calls whose answer it needs; the rest goes to a queue (outbox) | Availabilities multiply (3 × 99.9% ≈ 99.7%); lag on what is queued |
+| Many writers want the same row (stock, seat, coupon) | One conditional `UPDATE` when the whole rule fits in the `WHERE` (`rowCount` 0 = too late); rule in code → `FOR UPDATE` if conflicts are frequent, `version` if rare or a person is thinking | Writers take turns on the row; pessimistic holds a connection while waiting; optimistic retries grow as n²/2 |
+| A transaction needs an answer from another service | Commit and release the connection first, then call | A compensation when the call fails |
 | A later step fails after an earlier service has committed | Compensation: a new operation that cancels the effect (`reserved` → `released`), plus an expiry on the reservation | Intermediate states visible; compensations must be idempotent |
 | A heavy report slows down the main path | Read replica; its own database fed by events if the schema coupling hurts | Lag; one more piece to run |
 | Reads and writes have very different traffic | Separate services (same code, two entry points) | Two things to deploy and watch |

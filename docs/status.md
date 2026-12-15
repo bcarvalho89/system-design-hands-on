@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-12-14
+Last updated: 2026-12-15
 
 ## Done
 
@@ -50,11 +50,12 @@ Last updated: 2026-12-14
 - Dec 10: throughput warm-up right (concurrency 2, batches of 100 in 200 ms = 1,000 events/s; called the lanes "queues"). Review item 1 half right: no error and `rowCount` 0, but expected `RETURNING` to bring back the conflicting row; `psql` showed `(0 rows)`. Item view tracking case done: the 20-minute guided version at 1M events a month (direct `INSERT` is enough, index `(item_id, viewed_at)`, Lambda for idle traffic) and the timed 45-minute version at 1B, then the review, with [the design and "What I got wrong"](../cases/02-item-view-tracking/design.md). Main gaps: no high-level design before the deep dives, `COUNT` over raw events until asked, storage off by 1,000 (GB vs TB), unit slips. Found on the way: lab 04 creates `event_id` in the route, so a browser resend counts twice. Review item 9 added (orders of magnitude and units).
 - Dec 11, short day: throughput warm-up right (8 lanes × 1000 ÷ 40 ms = 200 jobs/s; noted the `pg` pool of 10 is not the limit). Review item 1 missed again (expected `RETURNING` to bring back the existing row), then said in his words that an empty `RETURNING` means the event was already processed. Item view tracking diagram drawn in draw.io (about 30 min, with the text as a guide) and added to [section 5](../cases/02-item-view-tracking/design.md). Lesson 6, locks and lab 06 part 1 not started; moved to the weekend.
 - Dec 14, short day: throughput warm-up right (20 lanes against a `pg` pool of 5, 50 ms per job = 100 jobs/s, the pool is the limit). Review item 1 missed again (put the conflicting row in `RETURNING`), then right on a redelivered batch after the explanation. First 15-minute drill, product reviews at 5M writes and 1B page views a month: reached the design, 4 minutes over, with the requirements taking most of the time. Units right; the peak was not computed and the arrows had no labels. The average and total kept on the product row were my idea, but I only said so when asked. Review items 16 (functional vs non-functional) and 17 (large numbers without a calculator) added. Lesson 6 done: [monoliths and microservices](../notes/06-monoliths-and-microservices.md), in 3 blocks without a lab (shared resources and the distributed monolith; latency, availability and consistency costs, with a compensation; where to draw the lines). Locks and lab 06 part 1 not done.
+- Dec 15, morning only: throughput warm-up right in reverse (300 jobs/s at 50 ms = 15 lanes), and review item 1 right for the first time. [Optimistic and pessimistic locks](../notes/optimistic-and-pessimistic-locks.md) done, theory with three scripts: a lock held during a 3 s payment (last of 10 buyers at 30.48 s, unrelated page at 3.04 s) vs released before it (3.23 s and 0.04 s), fix written by me, and an optimistic retry loop (55 updates for 10 sales). To review: a `ROLLBACK` doesn't undo a commit, choosing a conditional `UPDATE` by what fits in the `WHERE`, and `UPDATE` syntax (`SET` vs `WHERE`, `IS NULL`).
 
 ## Next step
 
-1. Tue Dec 15, morning only: optimistic vs pessimistic locks. Lab 06 (break it, then fix it) and distributed locks go to Wed Dec 16, which is a long day.
-   - Open with a throughput question and 1–2 items from `lessons/review.md` (16 and 17 are new; item 1 is still open).
+1. Wed Dec 16, a long day: 20-minute drill (read the playbook first), lab 06 (break it), distributed locks, lab 06 (fix it).
+   - Open with a throughput question and 1–2 items from `lessons/review.md` (16 to 20 haven't been reviewed yet; item 1 needs one more right answer on another day).
    - Lab 04: add the `event_id`-from-the-route gap to the README (the browser should create it), if Bruno agrees.
 2. Rescheduled plan below (moved 3 working days on Nov 19, 3 more on Nov 23, 3 more on Nov 25, 1 on Dec 3, 1 on Dec 4, 1 on Dec 7, 1 on Dec 8, 1 on Dec 9 and 1 on Dec 14, no content dropped; Dec 15 to 30 moved 1 more on the evening of Dec 14).
 3. Link shortener: the draw.io diagram is done; compare the design with a reference solution in the catch-up. The timed 45-minute version is in the same block.
@@ -96,7 +97,7 @@ Rescheduled on Nov 19, no content dropped. On Nov 20, two short topics outside t
 | Thu Dec 10 | Item view tracking case (1M, then 1B), with the serverless question at both scales. From Dec 9 |
 | Fri Dec 11 | Short day: case 02 diagram. Lesson 6, locks and lab 06 part 1 moved to the weekend, then to Dec 14 |
 | Mon Dec 14 | Short day: 20-minute drill (product reviews); lesson 6. Locks and lab 06 part 1 moved to Dec 15 |
-| Tue Dec 15 | Morning only: optimistic vs pessimistic locks (from Dec 14) |
+| Tue Dec 15 | Morning only: optimistic vs pessimistic locks (from Dec 14). Done |
 | Wed Dec 16 | 20-minute drill; lab 06, break it; distributed locks; lab 06, fix it (three strategies compared, fencing token) |
 | Thu Dec 17 | Lesson 19 (saga); lab 05, orchestration in NestJS |
 | Fri Dec 18 | 20-minute drill; lesson 20 (event sourcing); lab 05, choreography with Fastify and comparison |

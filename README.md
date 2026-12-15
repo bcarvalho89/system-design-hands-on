@@ -45,7 +45,7 @@ Status: `todo`, `doing`, `done`. The number is the lesson number in the course o
 | 18 | [CQRS](https://fidelissauro.dev/cqrs/) | | | todo |
 | 19 | [Saga](https://fidelissauro.dev/saga-pattern/) | Distributed checkout with saga; flash promo for food delivery (choreography vs orchestration) | 05: saga orchestration in NestJS vs choreography with Fastify consumers | todo |
 | 20 | [Event sourcing](https://fidelissauro.dev/event-sourcing/) | | | todo |
-| – | Locking: optimistic vs pessimistic | Distributed inventory; matching a courier by distance (geospatial index), as a question in the food delivery case | 06: courier assignment, so two couriers never take the same order (Drizzle for schema and migrations, lock queries written explicitly) | todo |
+| – | Locking: optimistic vs pessimistic | Distributed inventory; matching a courier by distance (geospatial index), as a question in the food delivery case | 06: courier assignment, so two couriers never take the same order (Drizzle for schema and migrations, lock queries written explicitly) | doing |
 | – | Distributed locks: `SET NX` with TTL, safe release, fencing tokens, Redlock, and when not to use one | | 06: a Redis lock compared with both database strategies, reproducing a lock that expires while its holder is paused | todo |
 
 ### Week 4 (Dec 21–29): scale and the edges
