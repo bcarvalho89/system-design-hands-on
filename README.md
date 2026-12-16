@@ -8,7 +8,7 @@ System design labs: runnable experiments and interview-style case designs, follo
 
 The lessons come from the free material of the [Descomplicando o System Design](https://github.com/bcarvalho89/linuxtips-curso-descomplicando-o-system-design#materiais-de-aula) course (slides and articles by Matheus Fidelis). Phase 1 groups them by theme, so notes keep the course lesson number and can skip numbers. Short topics outside the syllabus, added because job posts ask for them (AWS and serverless in concept and auth on Nov 20, tRPC on Nov 22), show as "–" in the tables.
 
-- **Phase 1** (Nov 9, 2026 – Jan 7, 2027): 5 blocks of about a week. Blocks 1–4 cover 20 lessons; block 5 is for mock interviews, catch-up, and lessons 28 and 22, brought forward from phase 2 (their labs are in phase 2). Moved 3 working days later on Nov 19, 3 more on Nov 23, 3 more on Nov 25, 1 on Dec 3, 1 on Dec 4, 1 on Dec 7, 1 on Dec 8, 1 on Dec 9, 1 on Dec 10 and 1 on Dec 14, without dropping content. On Dec 14 the last two labs also went to phase 2, so phase 1 ends on Jan 7.
+- **Phase 1** (Nov 9, 2026 – Jan 8, 2027): 5 blocks of about a week. Blocks 1–4 cover 20 lessons; block 5 is for mock interviews, catch-up, and lessons 28 and 22, brought forward from phase 2 (their labs are in phase 2). Moved 3 working days later on Nov 19, 3 more on Nov 23, 3 more on Nov 25, 1 on Dec 3, 1 on Dec 4, 1 on Dec 7, 1 on Dec 8, 1 on Dec 9, 1 on Dec 10, 1 on Dec 14 and 1 on Dec 16, without dropping content. On Dec 14 the last two labs also went to phase 2. Phase 1 ends on Jan 8.
 - **Phase 2** (Mar 19 – 31, 2027): the other 6 lessons and 2 labs (observability and deployment) in one block of 8 working days, as labs and cases in this repo.
 
 ## Progress
@@ -37,7 +37,7 @@ Status: `todo`, `doing`, `done`. The number is the lesson number in the course o
 | 21 | [Resilience and idempotency](https://fidelissauro.dev/resiliencia/) | | [03](labs/03-idempotent-consumer/README.md): payments with a ledger. Idempotent consumer with BullMQ (retry, backoff, DLQ), plus an `Idempotency-Key` header on the API, and a webhook sender that signs each event with HMAC and retries with exponential backoff and jitter against a receiver that is down | done |
 | – | AWS and serverless, in concept (outside the syllabus): what I studied mapped to SQS, SNS, Lambda, API Gateway and S3; cold starts, limits, database connections, cost at volume ([note](notes/aws-and-serverless.md)) | Both cases above get an "and if it were serverless?" section | | doing |
 
-### Week 3 (Dec 14–18): services and distributed transactions
+### Week 3 (Dec 14–22): services and distributed transactions
 
 | # | Topic | Case | Lab | Status |
 | --- | --- | --- | --- | --- |
@@ -48,7 +48,7 @@ Status: `todo`, `doing`, `done`. The number is the lesson number in the course o
 | – | Locking: optimistic vs pessimistic | Distributed inventory; matching a courier by distance (geospatial index), as a question in the food delivery case | 06: courier assignment, so two couriers never take the same order (Drizzle for schema and migrations, lock queries written explicitly) | doing |
 | – | Distributed locks: `SET NX` with TTL, safe release, fencing tokens, Redlock, and when not to use one | | 06: a Redis lock compared with both database strategies, reproducing a lock that expires while its holder is paused | todo |
 
-### Week 4 (Dec 21–29): scale and the edges
+### Week 4 (Dec 23 – Jan 4): scale and the edges
 
 Lessons are grouped in blocks: 7–9 and the rate limiting lab on day 1, 16–17 on day 2, 14 and 23 on day 3, labs and the notification case on days 4–5.
 
@@ -66,7 +66,7 @@ Lessons are grouped in blocks: 7–9 and the rate limiting lab on day 1, 16–17
 
 If a week runs tight, theory comes first. NestJS labs can fall back to plain Fastify.
 
-### Week 5 (Dec 31 – Jan 7): mock interviews, catch-up, observability and deployment theory
+### Week 5 (Dec 31 – Jan 8): mock interviews, catch-up, observability and deployment theory
 
 | Item | Status |
 | --- | --- |
