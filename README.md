@@ -62,6 +62,7 @@ Lessons are grouped in blocks: 7–9 and the rate limiting lab on day 1, 16–17
 | 17 | [Replication](https://fidelissauro.dev/replicacao/) | | | todo |
 | 14 | [Performance, capacity and scalability](https://fidelissauro.dev/performance-capacidade-escalabilidade/) | Notification system for millions of users | | todo |
 | 23 | [Capacity planning](https://fidelissauro.dev/capacity-planning/) | Voting system, 20-min guided version | | todo |
+| – | Hexagonal architecture (outside the syllabus): ports and adapters, how it relates to Clean Architecture, and when not to use it | | 05: one saga step behind a port, with a Postgres and an in-memory adapter | todo |
 
 If a week runs tight, theory comes first. NestJS labs can fall back to plain Fastify.
 

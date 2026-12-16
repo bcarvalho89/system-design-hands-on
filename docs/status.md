@@ -105,7 +105,7 @@ Rescheduled on Nov 19, no content dropped. On Nov 20, two short topics outside t
 | Tue Dec 22 | Lessons 7, 8, 9; auth, 1 h (OAuth2 and OIDC, sessions vs JWT, RBAC); lab 09 (rate limiting), kept small |
 | Wed Dec 23 | Lessons 16, 17 |
 | Thu Dec 24 – Fri Dec 25 | Holidays |
-| Mon Dec 28 | Lessons 14, 23; voting system case, 20-min guided version |
+| Mon Dec 28 | Lessons 14, 23; voting system case, 20-min guided version; hexagonal architecture (ports and adapters), 45 min, applied to one saga step of lab 05 |
 | Tue Dec 29 | Lab 08 and live tracking case; start lab 07 |
 | Wed Dec 30 | Finish lab 07, with OpenTelemetry tracing (Jaeger); notification system case |
 | Thu Dec 31 | Light day: mock 2 if there is time; if not, it moves to Jan 6 or 7 |
