@@ -41,6 +41,8 @@ Say out loud what is out of scope. Cutting scope scores; listing everything cost
 
 ## Estimates
 
+- **Lost? Follow one person doing one action:** what they do (requirement) → how often a month → everyone, per second → can the database take it (write path) → what must be stored for the screen to load fast (table and read path).
+- Before sizing storage, ask: the full history, or only the latest value?
 - Per second = per month ÷ 2.6M (seconds in a month). Per day ÷ 86,400 (about 10⁵).
 - Shortcut: **1M per month ≈ 0.4/s**, so 1B per month ≈ 400/s. Scale from there.
 - Peak = average × a factor you state (for example 10×).
@@ -72,6 +74,7 @@ Walk through this list after the estimates. Each line: what triggers it, the pie
 | --- | --- | --- |
 | The read aggregates many rows (counts, sums, per hour) | Pre-aggregate on write into a small read table | Lag; a second write to keep right |
 | The read shows an average | Store the sum and the count, updated in the write's transaction; divide on read | An edit or a delete must adjust both |
+| Only the latest value matters (position, status, last seen) | One row per key with an upsert (`ON CONFLICT (full key) DO UPDATE`) | No history; a late message can overwrite a newer one |
 | Writes/s is above what one row per commit can do | Queue plus batched writes | Lag; a queue to run; redelivery |
 | A message can arrive twice (retry, redelivery, client resend) | An id created **at the source** plus a unique key (`ON CONFLICT DO NOTHING`) | Storing the ids |
 | A batch also updates a counter | Same transaction; increment only by the rows `RETURNING` gave back | — |
